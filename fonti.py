@@ -47,9 +47,27 @@ _UFFICIALI = re.compile(
     r"store\.steampowered\.com/news/app/\d+/view/|steamcommunity\.com/(?:games|app)/[^/]+/(?:announcements/detail|news/view)|"
     r"businesswire\.com|prnewswire\.com|globenewswire\.com|"
     r"esrb\.org|pegi\.info|grac\.or\.kr|"
-    r"news\.ea\.com|ea\.com/news|news\.ubisoft\.com|bethesda\.net/.*news|rockstargames\.com/newswire|"
+    r"news\.ea\.com|ea\.com/(?:[\w-]+/)*news|ubisoft\.com/[\w-]+/(?:company/press|game/[^/]+/news)|"
+    r"square-enix\.com|square-enix-games\.com/[\w-]+/news|bandainamcoent\.\w+/news|capcom-games\.com|"
+    r"segaamerica\.com|sega\.com/news|konami\.com/.*news|cdprojekt\.com/.*(?:news|investors)|"
+    r"activision\.com/.*news|callofduty\.com/blog|news\.blizzard\.com|playstation\.com/[\w-]+/(?:news|corporate)|"
+    r"xbox\.com/[\w-]+/news|thegameawards\.com/news|nintendo\.co\.jp/ir|sonyinteractive\.com|"
+    r"microsoft\.com/.*(?:investor|news)|news\.ubisoft\.com|bethesda\.net/.*news|rockstargames\.com/newswire|"
     r"blizzard\.com/.*news|epicgames\.com/.*news|capcom\.co\.jp/ir|sega\.co\.jp/ir|bandainamco\w*\.\w+/.*ir"
     r")", re.I)
+# Account social ufficiali di piattaforme e publisher: un loro post linkato in un articolo è un annuncio
+# ufficiale, non un insider (prima un tweet di @PlayStation contava come "insider @playstation")
+ACCOUNT_UFFICIALI = {
+    "playstation", "playstationit", "playstationeu", "askplaystation", "xbox", "xboxitalia", "xboxwire",
+    "nintendo", "nintendoamerica", "nintendoeurope", "nintendoitalia", "nintendouk", "nintendoco_jp",
+    "steam", "steamdb", "ubisoft", "ubisoftitalia", "ea", "easports", "bethesda", "rockstargames",
+    "capcomusa_", "capcom_unity", "capcomeurope", "squareenix", "squareenixeu", "bandainamcous",
+    "bandainamcoeu", "atlus_west", "sega", "segaeurope", "konami", "warnerbrosgames", "2k", "2kgames",
+    "activision", "blizzard_ent", "callofduty", "epicgames", "fortnitegame", "riotgames", "cdprojektred",
+    "larianstudios", "fromsoftware_pr", "insomniacgames", "naughty_dog", "santamonica", "guerrilla",
+    "bungie", "hoyoverse", "valve", "thegameawards", "summergamefest", "devolverdigital",
+    "playstation.bsky.social", "xbox.com", "nintendo.com", "bungie.net",
+}
 _BSKY_POST = re.compile(r"https?://(?:www\.)?bsky\.app/profile/([^/\s]+)/post/", re.I)
 _X_POST = re.compile(r"https?://(?:www\.|mobile\.)?(?:x|twitter)\.com/(\w+)/status/", re.I)
 # domini che non sono una fonte: immagini, accorciatori, il forum stesso, negozi, wiki e mod
@@ -107,10 +125,14 @@ def classifica_url(url):
     m = _BSKY_POST.match(url)
     if m:
         h = m.group(1).lower()
+        if h in ACCOUNT_UFFICIALI:
+            return ("ufficiale", "@" + h)
         return ("insider", _HANDLE_BSKY.get(h, "@" + h))
     m = _X_POST.match(url)
     if m:
         h = m.group(1).lower()
+        if h in ACCOUNT_UFFICIALI:
+            return ("ufficiale", "@" + h)
         return ("insider", _HANDLE_X.get(h, "@" + h))
     d = dominio(url)
     # dominio esatto o sottodominio ("t.co" non deve colpire "mp1st.com"); "amazon." vale per ogni paese
