@@ -147,7 +147,9 @@ NO_CITAZIONI = ("reddit.com", "resetera.com", "gamespot.com")  # pagine che bloc
 _NON_NOTIZIA = re.compile(
     r"\b(wordle|nyt connections|connections hint|strands hint|quordle|best .{0,40} deals|deal alert|"
     r"codes|codici|walkthrough|how to|guide|tier list|guida (completa|a|per|ai|alle)|come sbloccare|"
-    r"come ottenere|dove trovare|in offerta|in sconto|offerta amazon|offerte)\b", re.I)
+    r"come ottenere|dove trovare|in offerta|in sconto|offerta amazon|offerte|talking point|"
+    r"what are you playing|this weekend|weekend reading|poll|sondaggio|opinion|editoriale|podcast|"
+    r"quiz|ranked|ranking|classifica dei migliori|best games of|i migliori giochi)\b", re.I)
 UA = {"User-Agent": "Mozilla/5.0 (compatible; GamingNewsBot/1.0; +https://github.com/rodiosk94-cmd)"}
 MODELLI = [  # in ordine di preferenza; le versioni Lite hanno una capacità separata e sono meno sature
     "gemini-3.8-flash",
@@ -577,11 +579,23 @@ for giro in range(GIRI if blocchi else 0):  # niente notizie verificate: Gemini 
             break
         _t = time.monotonic()
         try:
-            response = client.models.generate_content(
-                model=modello,
-                contents=prompt,
-                config=types.GenerateContentConfig(system_instruction=system_instruction),
-            )
+            # Il modello principale scrive molto meglio dei Lite: se è solo sovraccarico (503/429)
+            # lo riprovo fino a 4 volte con pause crescenti prima di ripiegare sugli altri
+            tentativi = 4 if modello == MODELLI[0] else 1
+            for t in range(tentativi):
+                try:
+                    response = client.models.generate_content(
+                        model=modello,
+                        contents=prompt,
+                        config=types.GenerateContentConfig(system_instruction=system_instruction),
+                    )
+                    break
+                except errors.APIError as e:
+                    if e.code not in (429, 503) or t == tentativi - 1 or \
+                            time.monotonic() - _inizio_gemini > BUDGET_GEMINI - 200:
+                        raise
+                    print(f"[{modello}] {e.code} (sovraccarico), nuovo tentativo tra {20 * (t + 1)}s")
+                    time.sleep(20 * (t + 1))
         except errors.APIError as e:
             # chiave non valida o progetto senza accesso: inutile provare gli altri modelli.
             # Tutto il resto (400 di un singolo modello, 404, 429, 5xx, 504 DEADLINE_EXCEEDED…) → modello dopo:
