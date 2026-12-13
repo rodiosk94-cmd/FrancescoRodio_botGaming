@@ -1,5 +1,5 @@
 /* Radar: l'app si apre anche offline con gli ultimi dati scaricati. */
-const CACHE = 'radar-v3';
+const CACHE = 'radar-v4';
 const GUSCIO = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
 

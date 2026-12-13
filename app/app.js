@@ -96,6 +96,20 @@
     if (!st.radar || forza) applica(await scarica('data/radar.json' + (forza ? `?t=${Date.now()}` : '')));
     return st.radar;
   }
+  // Report partiti fuori dall'app (orari fissi, attività pianificata, avvio da GitHub): l'app controlla
+  // da sola se radar.json è cambiato, ogni 2 minuti mentre è aperta e ogni volta che torna in primo piano.
+  let ultimoControllo = 0;
+  async function controllaNuovi() {
+    if (document.visibilityState !== 'visible' || !st.radar || Date.now() - ultimoControllo < 30000) return;
+    ultimoControllo = Date.now();
+    try {
+      const nuovo = await scarica(`data/radar.json?t=${Date.now()}`);
+      if (nuovo.aggiornato === st.radar.aggiornato) { st.caricato = Date.now(); return; }
+      applica(nuovo);
+      st.arrivato = Date.now();
+      disegna(false);
+    } catch (e) { /* offline: restano i dati già caricati */ }
+  }
 
   // ---------- aggiornamento manuale (GitHub Actions) ----------
   async function gh(percorso, opz = {}) {
@@ -188,6 +202,9 @@
     if (inCorso()) {
       const testo = agg.stato === 'pubblicazione' ? 'Quasi fatto: pubblico le notizie nuove…' : 'Aggiornamento in corso, di solito 3-5 minuti…';
       return `<div class="banner attivo" role="status"><span>${testo}</span>${link}</div>`;
+    }
+    if (st.arrivato && Date.now() - st.arrivato < 3 * 60 * 1000 && !(agg.stato === 'fatto' && Date.now() - agg.finito < 3 * 60 * 1000)) {
+      return '<div class="banner ok" role="status"><span>È arrivato un nuovo report.</span><button class="link" data-azione="chiudi-nuovo">Chiudi</button></div>';
     }
     if (agg.stato === 'fatto' && Date.now() - agg.finito < 3 * 60 * 1000) {
       return '<div class="banner ok" role="status"><span>Notizie aggiornate.</span><button class="link" data-azione="chiudi-agg">Chiudi</button></div>';
@@ -520,6 +537,7 @@
       case 'riprova': st.radar = null; break;
       case 'aggiorna': avviaAggiornamento(); return;
       case 'chiudi-agg': agg.stato = null; salvaAgg(); break;
+      case 'chiudi-nuovo': st.arrivato = 0; break;
       case 'salva-token': await salvaToken(); break;
       case 'rimuovi-token': memoria.set('token', ''); st.esitoToken = 'Token rimosso da questo dispositivo.'; break;
       case 'condividi': {
@@ -545,9 +563,9 @@
   document.addEventListener('visibilitychange', async () => {
     if (document.visibilityState !== 'visible') return;
     seguiAggiornamento();
-    if (Date.now() - st.caricato < 10 * 60 * 1000) return;
-    try { await radar(true); disegna(false); } catch (e) { /* offline: restano i dati già caricati */ }
+    controllaNuovi();
   });
+  setInterval(controllaNuovi, 2 * 60 * 1000);
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
