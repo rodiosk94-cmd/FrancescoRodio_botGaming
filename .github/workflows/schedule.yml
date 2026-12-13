@@ -15,6 +15,10 @@ on:
         description: 'Invia il report su Telegram (senza spunta: prova che aggiorna solo Radar, storico intatto)'
         type: boolean
         default: true
+      solo_raccolta:
+        description: 'Prova: raccoglie ed etichetta le fonti e le stampa nel log, senza Gemini, Telegram né Radar'
+        type: boolean
+        default: false
 
 permissions:
   contents: write # per salvare stato.json (storico leak e link già inviati) e i dati di Radar nel repo
@@ -85,6 +89,7 @@ jobs:
           RADAR_URL: ${{ steps.radar.outputs.url }}
           INVIA_TELEGRAM: ${{ github.event_name == 'workflow_dispatch' && !inputs.telegram && '0' || '1' }}
           DA_CRON: ${{ github.event_name == 'schedule' && '1' || '0' }}
+          SOLO_FEED: ${{ github.event_name == 'workflow_dispatch' && inputs.solo_raccolta && '1' || '0' }}
         shell: bash # con pipefail: se Main.py fallisce, fallisce anche il passo nonostante tee
         run: python -u Main.py 2>&1 | tee run.log # -u = log in tempo reale; run.log serve alla notifica d'errore
 

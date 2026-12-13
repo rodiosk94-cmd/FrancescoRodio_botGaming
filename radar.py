@@ -15,7 +15,7 @@ DIR_DATI = Path(__file__).with_name("app") / "data"
 MAX_ARCHIVIO = 60  # report conservati: circa un mese
 ROMA = ZoneInfo("Europe/Rome")
 
-CHIAVI = {fonti.UFFICIALE: "ufficiale", fonti.AFFIDABILE: "affidabile", fonti.CONFERMATA: "confermata",
+CHIAVI = {fonti.UFFICIALE: "ufficiale", fonti.LEAK: "rumor", fonti.AFFIDABILE: "affidabile", fonti.CONFERMATA: "confermata",
           fonti.RUMOR: "rumor", fonti.FONTE_UNICA: "fonte_unica", fonti.SOLO_COMMUNITY: "community"}
 
 
@@ -48,7 +48,7 @@ def catena(voci, info):
         if v["area"] == "Ufficiali":
             aggiungi(nome_fonte(v["link"]), "Comunicato ufficiale", v["link"], "origine")
     ruoli = {"ufficiale": "Origine · comunicato ufficiale", "insider": "Origine · insider",
-             "testata": "Origine · prima fonte"}
+             "testata": "Origine · prima fonte", "forum": "Origine · post su forum"}
     origini = _origini_vere(voci, info)
     for o in origini:
         ruolo = ruoli[o["tipo"]]
@@ -81,7 +81,13 @@ def motivo(etichetta, info, voci, stato):
             return f"Leak di {fp}, affidabilità storica {_pct(stato, fp)}%."
         return f"Leak riportato da {n} fonti indipendenti."
     if etichetta == fonti.CONFERMATA:
-        return f"Riportata da {n} fonti indipendenti."
+        return f"Riportata da {info.get('siti', n)} siti indipendenti."
+    if etichetta == fonti.LEAK:
+        siti = info.get("siti", 0)
+        inizio = "Indiscrezione nata su forum/Reddit" if info.get("forum") else "Indiscrezione"
+        riprese = "non ancora ripresa da altri siti" if not siti else (
+            "riportata da un solo sito indipendente" if siti == 1 else f"riportata da {siti} siti")
+        return f"{inizio}, {riprese}: per confermarla servono {fonti.SOGLIA_SITI} siti indipendenti."
     if etichetta == fonti.RUMOR:
         frasi = []
         testate = [v for v in voci if v["area"] != "Community"]

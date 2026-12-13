@@ -3,17 +3,17 @@
 (() => {
   const ETICHETTE = {
     ufficiale: 'UFFICIALE', affidabile: 'LEAK AFFIDABILE', confermata: 'CONFERMATA · PIÙ FONTI',
-    rumor: 'RUMOR', fonte_unica: 'FONTE UNICA', community: 'COMMUNITY',
+    rumor: 'LEAK', fonte_unica: 'FONTE UNICA', community: 'COMMUNITY',
   };
   const PERCHE = {
     ufficiale: 'Perché è ufficiale', affidabile: 'Perché è un leak affidabile', confermata: 'Perché è confermata',
-    rumor: 'Perché è un rumor', fonte_unica: 'Perché è fonte unica', community: 'Perché è solo community',
+    rumor: 'Perché è un leak', fonte_unica: 'Perché è fonte unica', community: 'Perché è solo community',
   };
   const FILTRI = [
     ['tutte', 'Tutte', () => true],
     ['ufficiale', 'Ufficiali', (e) => e === 'ufficiale'],
     ['confermate', 'Confermate', (e) => e === 'affidabile' || e === 'confermata'],
-    ['rumor', 'Rumor', (e) => e === 'rumor'],
+    ['rumor', 'Leak', (e) => e === 'rumor'],
     ['altre', 'Fonte unica', (e) => e === 'fonte_unica' || e === 'community'],
   ];
   const STATI_LEAK = [['aperto', 'Aperti'], ['confermato', 'Confermati'], ['non confermato', 'Scaduti']];

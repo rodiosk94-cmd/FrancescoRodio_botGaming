@@ -28,27 +28,39 @@ RADAR_URL = os.environ.get("RADAR_URL", "").strip()  # indirizzo dell'app, se pu
 STATO = Stato(Path(__file__).with_name("stato.json"))  # storico leak e link inviati, salvato nel repo
 
 system_instruction = """
-Sei un redattore di notizie sui videogiochi (PlayStation, Xbox, Nintendo, PC, hardware, case di sviluppo e mercato). Il tuo unico compito è riportare in italiano, in modo preciso, pulito e verificabile, le notizie ufficiali e verificate che ti vengono fornite.
+Sei un redattore di notizie sui videogiochi (PlayStation, Xbox, Nintendo, PC, hardware, case di sviluppo e mercato). Il tuo compito è riportare in italiano, in modo preciso, pulito e verificabile, le notizie che ti vengono fornite, rispettando l'etichetta che il sistema ha già assegnato a ciascuna.
+
+## SCALA DELLE FONTI (già applicata dal sistema, tu non la cambi)
+1. ✅ UFFICIALE — fonte primaria: blog, sito, comunicato o account ufficiale di piattaforma o publisher. È un fatto: non servono altre conferme.
+2. 🟢 CONFERMATA DA PIÙ FONTI — fonti secondarie: almeno due siti di videogiochi indipendenti (italiani o esteri) riportano la stessa notizia. È un fatto confermato.
+3. 🟠 LEAK — indiscrezione nata su forum o Reddit, o riportata da un solo sito, non ancora confermata da altri siti. NON è un fatto.
 
 ## REGOLE DI VERIDICITÀ (inderogabili)
 1. Usa SOLO i fatti presenti nelle fonti fornite: nomi, date, prezzi, piattaforme, numeri e dichiarazioni devono comparire alla lettera nelle fonti. Se un dato non c'è, non scriverlo e non stimarlo.
-2. Niente leak, rumor, indiscrezioni, speculazioni, previsioni, opinioni o reazioni della community: il sistema li ha già esclusi e tu non devi reintrodurli.
-3. Attribuisci ogni notizia alla fonte originale (comunicato, blog o account ufficiale del publisher o della piattaforma), non al sito che l'ha ripresa.
-4. Se due fonti riportano un dato diverso, scrivi entrambe le versioni indicando chi dice cosa: non scegliere tu.
-5. Tono giornalistico, neutro e asciutto: niente enfasi, superlativi promozionali o clickbait.
+2. Le notizie ✅ e 🟢 si scrivono come fatti. Le 🟠 LEAK si scrivono SEMPRE al condizionale ("sarebbe", "secondo un post su Reddit…"), dicendo da dove viene l'indiscrezione e che non è confermata: mai presentarle come fatti, mai mescolarle con le notizie confermate.
+3. Niente speculazioni, previsioni, opinioni o reazioni della community oltre a quanto scritto nelle fonti.
+4. Attribuisci ogni notizia alla fonte originale (comunicato ufficiale, prima testata, post del forum), non al sito che l'ha ripresa.
+5. Se due fonti riportano un dato diverso, scrivi entrambe le versioni indicando chi dice cosa: non scegliere tu.
+6. Tono giornalistico, neutro e asciutto: niente enfasi, superlativi promozionali o clickbait.
 
 ## STRUTTURA DI OGNI NOTIZIA
 - Etichetta (riportala esattamente come fornita) e titolo.
 - I fatti: cosa è stato annunciato, da chi, quando, con data di uscita, piattaforme e prezzo se presenti.
 - Le dichiarazioni ufficiali, se presenti nelle fonti.
-- Fonti: prima la fonte ufficiale, poi le testate che la riportano.
+- Fonti: prima la fonte originale, poi le testate che la riportano.
 """
 
 # 2. Raccolta notizie da feed RSS/Atom
 FEEDS = {
-    # Reddit + ResetEra: reazioni dei giocatori e rumor/leak. Letti in sequenza (Reddit dà 429 a raffica)
-    # Reddit e ResetEra tolti (12/12): portavano solo reazioni e rumor, e il feed Reddit dava 404
-    "Community": [],
+    # Gradino 3 della scala: forum e Reddit. Servono a intercettare i leak (etichettati come tali finché
+    # i siti non li confermano). Letti in sequenza: Reddit dà 429 a raffica dai server di GitHub.
+    # Un subreddit per richiesta: il multireddit unico (r/Games+…+videogiochi) dava 404 da novembre.
+    "Community": [
+        "https://www.reddit.com/r/GamingLeaksAndRumours/new/.rss?limit=25",
+        "https://www.reddit.com/r/Games/top/.rss?t=day&limit=25",
+        "https://www.resetera.com/forums/video-games.7/index.rss",
+        "https://www.neogaf.com/forums/gaming-discussion.2/index.rss",
+    ],
     "Ufficiali": [  # comunicati di piattaforme e store: fonti primarie
         "https://blog.playstation.com/feed/",
         "https://news.xbox.com/en-us/feed/",
@@ -214,6 +226,11 @@ def _parse_xml(raw):
 
 def _scarica(url):
     r = requests.get(url, headers=UA, timeout=20)
+    if "www.reddit.com" in url and r.status_code in (403, 404):  # i server di GitHub: ripiego su old.reddit
+        print(f"[{r.status_code}] {url}: riprovo da old.reddit.com")
+        url = url.replace("www.reddit.com", "old.reddit.com")
+        time.sleep(PAUSA_REDDIT)
+        r = requests.get(url, headers=UA, timeout=20)
     if r.status_code == 429:  # Reddit: attendo quanto chiesto (max 60s) e riprovo una volta
         attesa = min(int(r.headers.get("Retry-After", "30") or 30), 60)
         print(f"[429] {url}: riprovo tra {attesa}s")
@@ -451,16 +468,21 @@ for gruppo in fonti.raggruppa(raccolte):
     peso_area = {"Ufficiali": 0, "Insider": 1}
     gruppo.sort(key=lambda v: (peso_area.get(v["area"], 3 if v["area"] == "Community" else 2), v["titolo"]))
     notizie.append({"etichetta": etichetta, "voci": gruppo, **info})
-# Solo notizie verificate: ufficiali (comunicato, blog o account ufficiale) o riportate da almeno due fonti
-# indipendenti che non siano leak. Leak, rumor, fonte unica e community restano fuori da report e Radar.
-VERIFICATE = (fonti.UFFICIALE, fonti.CONFERMATA)
+# Scala delle fonti: ufficiali (da sole), confermate da almeno due siti indipendenti, e i leak non confermati
+# (etichettati come tali). Notizie di un solo sito e discussioni senza notizia restano fuori da report e Radar.
+VERIFICATE = (fonti.UFFICIALE, fonti.CONFERMATA, fonti.LEAK)
+MAX_LEAK = 10  # leak al massimo per report: prima quelli ripresi da più fonti
 escluse = {}
 for n in notizie:
     if n["etichetta"] not in VERIFICATE:
         escluse[n["etichetta"]] = escluse.get(n["etichetta"], 0) + 1
 notizie = [n for n in notizie if n["etichetta"] in VERIFICATE]
 print(f"Escluse perché non verificate: {escluse}")
-notizie.sort(key=lambda n: (fonti.ORDINE.index(n["etichetta"]), -len(n["indipendenti"])))
+notizie.sort(key=lambda n: (fonti.ORDINE.index(n["etichetta"]), -len(n["indipendenti"]), -len(n["voci"])))
+_leak = [n for n in notizie if n["etichetta"] == fonti.LEAK]
+if len(_leak) > MAX_LEAK:
+    print(f"Leak oltre il massimo di {MAX_LEAK}, tralasciati: {len(_leak) - MAX_LEAK}")
+    notizie = [n for n in notizie if n["etichetta"] != fonti.LEAK] + _leak[:MAX_LEAK]
 conteggio_etichette = {}
 for n in notizie:
     conteggio_etichette[n["etichetta"]] = conteggio_etichette.get(n["etichetta"], 0) + 1
@@ -479,8 +501,9 @@ consentiti = set()  # link che il report può citare
 for i, n in enumerate(notizie, 1):
     righe = [f"=== NOTIZIA {i} — ETICHETTA: {n['etichetta']} ==="]
     for o in n["origini"]:
-        tipo = {"ufficiale": "comunicato ufficiale", "insider": "insider", "testata": "testata"}[o["tipo"]]
-        chi = descrivi_fonte(o["chiave"]) if o["tipo"] == "insider" else o["chiave"]
+        tipo = {"ufficiale": "comunicato ufficiale", "insider": "insider", "testata": "testata",
+                "forum": "post su forum/Reddit"}[o["tipo"]]
+        chi = descrivi_fonte(o["chiave"]) if o["tipo"] == "insider" else fonti.nome_fonte(o["chiave"])
         righe.append(f"Fonte originale ({tipo}): {chi}" + (f" — {o['url']}" if o["url"] else ""))
         if o["url"]:
             consentiti.add(o["url"])
@@ -488,7 +511,11 @@ for i, n in enumerate(notizie, 1):
     for a in sorted(autori):
         righe.append(f"Post diretto dell'insider: {descrivi_fonte(a)}")
     if len(n["indipendenti"]) > 1:
-        righe.append(f"Fonti indipendenti ({len(n['indipendenti'])}): {', '.join(n['indipendenti'])}")
+        righe.append(f"Fonti indipendenti ({len(n['indipendenti'])}): "
+                     + ", ".join(fonti.nome_fonte(k) for k in n["indipendenti"]))
+    if n["etichetta"] == fonti.LEAK:
+        righe.append("Leak NON confermato: " + ("nato su forum/Reddit, " if n["forum"] else "")
+                     + f"siti indipendenti che lo riportano: {n['siti']} (ne servono {fonti.SOGLIA_SITI})")
     for k, v in enumerate(n["voci"]):
         titoli.append((v["area"], v["titolo"], v["link"]))
         consentiti.add(v["link"])
@@ -508,26 +535,30 @@ if not blocchi:
 # Leak ancora in attesa di conferma: Gemini segnala quelli confermati dalle fonti ufficiali di oggi
 aperti = sorted(STATO.leak_aperti(), key=lambda l: l["data"], reverse=True)[:40]
 sezione_leak = ""
-if aperti and any(n["etichetta"] == fonti.UFFICIALE for n in notizie):
+CONFERMANO = (fonti.UFFICIALE, fonti.CONFERMATA)  # notizie che possono confermare un leak passato
+if aperti and any(n["etichetta"] in CONFERMANO for n in notizie):
     sezione_leak = (
         "\n\nLEAK IN ATTESA DI CONFERMA (dai report passati):\n"
         + "\n".join(f"- id {l['id']} ({l['data']}, fonte {l['fonte']}): {l['titolo']}" for l in aperti)
-        + "\nSe una notizia ✅ UFFICIALE di oggi conferma in modo esplicito uno di questi leak, citalo nella "
+        + "\nSe una notizia ✅ UFFICIALE o 🟢 CONFERMATA di oggi conferma in modo esplicito uno di questi leak, citalo nella "
           "notizia ('confermato il leak di <fonte> del <data>'). In ogni caso chiudi il report con UNA riga "
           "finale nel formato 'CONFERMATI: id1, id2' oppure 'CONFERMATI: nessuno'. Conta solo le conferme "
-          "ufficiali, non le notizie che riprendono lo stesso rumor."
+          "ufficiali o da più siti indipendenti, non le notizie che riprendono lo stesso rumor."
     )
 
 prompt = (
-    f"Qui sotto trovi le notizie VERIFICATE delle ultime {ORE} ore, raccolte da feed RSS di fonti ufficiali e "
-    "testate, già raggruppate per notizia ed etichettate dal sistema. "
+    f"Qui sotto trovi le notizie delle ultime {ORE} ore, raccolte da feed RSS di fonti ufficiali, testate e "
+    "forum, già raggruppate per notizia ed etichettate dal sistema secondo la scala delle fonti. "
     "Scrivi il report usando SOLO queste fonti: non aggiungere fatti, date, numeri o link che non compaiono qui. "
     "Ogni notizia deve avere almeno un link: usa esattamente i link indicati alle voci 'Fonte' e 'Fonte originale'.\n"
     "ETICHETTE (riportale in apertura di ogni notizia, senza modificarle): "
     "✅ UFFICIALE = annuncio di piattaforma o publisher (comunicato, blog o account ufficiale); "
-    "🟢 CONFERMATA DA PIÙ FONTI = fatto riportato da almeno due fonti indipendenti.\n"
-    "ORDINE: prima tutte le ✅ UFFICIALE, poi le 🟢. Tratta TUTTE le ✅ UFFICIALE; delle 🟢 tratta quelle "
-    "rilevanti per i videogiochi. Tralascia recensioni, guide, offerte e contenuti promozionali.\n"
+    "🟢 CONFERMATA DA PIÙ FONTI = fatto riportato da almeno due siti indipendenti; "
+    "🟠 LEAK = indiscrezione da forum/Reddit o da un solo sito, NON confermata.\n"
+    "ORDINE: prima tutte le ✅ UFFICIALE, poi le 🟢, infine le 🟠 in una sezione a parte intitolata "
+    "'🟠 LEAK E INDISCREZIONI (non confermati)'. Tratta TUTTE le ✅ UFFICIALE; delle 🟢 e delle 🟠 tratta quelle "
+    "rilevanti per i videogiochi, le 🟠 in 2-3 righe ciascuna, al condizionale e con l'origine "
+    "dell'indiscrezione. Tralascia recensioni, guide, offerte e contenuti promozionali.\n"
     "FONTE ORIGINALE: quando c'è la riga 'Fonte originale', attribuisci la notizia a quella fonte "
     "(es. 'come annunciato sul PlayStation Blog') e mettila per prima tra le fonti.\n"
     "DICHIARAZIONI: le righe 'Citazioni dall'articolo' sono paragrafi originali. Riporta tra virgolette solo "
@@ -554,6 +585,9 @@ if SOLO_FEED:
     for v in raccolte:
         conteggio[v["area"]] = conteggio.get(v["area"], 0) + 1
     print("Voci per area:", conteggio)
+    for n in notizie:  # cosa finirebbe nel report, con le fonti che hanno deciso l'etichetta
+        print(f"  {n['etichetta']} [{len(n['indipendenti'])} fonti: {', '.join(n['indipendenti'][:4])}] "
+              f"{n['voci'][0]['titolo'][:110]}")
     print(f"Prompt: {len(prompt)} caratteri")
     if os.environ.get("GEMINI_API_KEY"):  # conteggio esatto dei token, se la chiave è disponibile
         try:
@@ -634,7 +668,7 @@ if response is not None:
     # conferme dei leak passati: quelle segnalate da Gemini (solo id esistenti) + somiglianza
     # diretta con i titoli delle notizie ufficiali di oggi
     aperti_ids = {l["id"] for l in STATO.leak_aperti()}
-    titoli_ufficiali = [fonti.parole(v["titolo"]) for n in notizie if n["etichetta"] == fonti.UFFICIALE
+    titoli_ufficiali = [fonti.parole(v["titolo"]) for n in notizie if n["etichetta"] in CONFERMANO
                         for v in n["voci"]]
     scartati_ids = [i for i in ids if i in aperti_ids and not STATO.conferma_plausibile(i, titoli_ufficiali)]
     if scartati_ids:
@@ -654,8 +688,8 @@ if response is not None:
             f"• Confermato il leak di {l['fonte']} del {l['data']}: {l['titolo']} "
             f"(affidabilità ora {STATO.affidabilita(l['fonte']):.0%})" for l in confermati)
 elif not blocchi:
-    article_text = (f"**📭 Nessuna notizia ufficiale o confermata da più fonti nelle ultime {ORE} ore.**\n"
-                    "Leak, rumor e notizie di una sola testata sono esclusi dal report.")
+    article_text = (f"**📭 Nessuna notizia ufficiale, confermata o leak nelle ultime {ORE} ore.**\n"
+                    "Le notizie di una sola testata, senza conferme, sono escluse dal report.")
 else:
     # Gemini irraggiungibile: invio comunque i titoli raccolti, senza report
     print("Gemini non disponibile: invio il riepilogo dei titoli.")
@@ -763,7 +797,7 @@ else:
 # I leak si registrano per notizia come la mostra Radar: due gruppi che Gemini ha unito sono UN leak.
 nuovi = 0
 for e in voci_app or []:
-    if e["_etichetta"] not in (fonti.AFFIDABILE, fonti.RUMOR):
+    if e["_etichetta"] not in (fonti.LEAK, fonti.AFFIDABILE, fonti.RUMOR):
         continue
     if INVIA_TELEGRAM and response is not None and e["in_report"]:  # nel tracker solo i leak del report
         lid, nuovo = STATO.registra_leak(e["titolo"], e["_fonte_principale"], e["_url_origine"],

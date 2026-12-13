@@ -70,6 +70,11 @@ ACCOUNT_UFFICIALI = {
 }
 _BSKY_POST = re.compile(r"https?://(?:www\.)?bsky\.app/profile/([^/\s]+)/post/", re.I)
 _X_POST = re.compile(r"https?://(?:www\.|mobile\.)?(?:x|twitter)\.com/(\w+)/status/", re.I)
+# Discussioni dei forum (livello 3): un sito che riprende un post di Reddit o un thread di ResetEra/NeoGAF
+# ha quel post come origine, quindi dieci siti che riprendono lo stesso thread restano UNA fonte
+_FORUM_POST = re.compile(
+    r"https?://(?:[\w-]+\.)?(?:reddit\.com/r/\w+/comments/(\w+)|redd\.it/(\w+)|"
+    r"(resetera\.com|neogaf\.com)/threads/(?:[^/?#]*\.)?(\d+))", re.I)
 # domini che non sono una fonte: immagini, accorciatori, il forum stesso, negozi, wiki e mod
 # (i comunicati ufficiali sugli stessi domini, es. Steam News, sono riconosciuti prima da _UFFICIALI)
 _NON_FONTE = ("reddit.com", "redd.it", "redditmedia.com", "resetera.com", "imgur.com",
@@ -78,7 +83,7 @@ _NON_FONTE = ("reddit.com", "redd.it", "redditmedia.com", "resetera.com", "imgur
               "xbox.com", "nintendo.", "humblebundle.com", "moddb.com", "nexusmods.com", "wikipedia.org",
               "fandom.com", "metacritic.com", "opencritic.com", "howlongtobeat.com", "twitch.tv",
               "instagram.com", "tiktok.com", "facebook.com", "linkedin.com", "t.co", "giphy.com")
-COMMUNITY = ("reddit.com", "resetera.com")
+COMMUNITY = ("reddit.com", "resetera.com", "neogaf.com")
 
 # Indizi che una notizia è un leak/rumor e non un fatto annunciato
 _LEAK = re.compile(
@@ -117,11 +122,14 @@ def _e_statico(url):
 
 
 def classifica_url(url):
-    """(tipo, chiave) per un link citato: 'ufficiale', 'insider' o 'testata'; None se non è una fonte."""
+    """(tipo, chiave) per un link citato: 'ufficiale', 'insider', 'testata' o 'forum'; None se non è una fonte."""
     if not url.startswith("http") or _e_statico(url):
         return None
     if _UFFICIALI.match(url):
         return ("ufficiale", dominio(url))
+    m = _FORUM_POST.match(url)
+    if m:
+        return ("forum", chiave_forum(url))
     m = _BSKY_POST.match(url)
     if m:
         h = m.group(1).lower()
@@ -141,6 +149,16 @@ def classifica_url(url):
     if d in _DOMINIO_INSIDER:
         return ("insider", _DOMINIO_INSIDER[d])
     return ("testata", d)
+
+
+def chiave_forum(url):
+    """Chiave stabile di un post/thread di forum: forum:reddit/abc123, forum:resetera.com/123456."""
+    m = _FORUM_POST.match(url or "")
+    if not m:
+        return "forum:" + norm_link(url)
+    if m.group(1) or m.group(2):
+        return "forum:reddit/" + (m.group(1) or m.group(2)).lower()
+    return f"forum:{m.group(3).lower()}/{m.group(4)}"
 
 
 def insider_nominati(testo):
@@ -193,7 +211,7 @@ def trova_origini(v, paragrafi=(), link_pagina=()):
         aggiungi("insider", nome)
     if proprio in _DOMINIO_INSIDER:
         aggiungi("insider", _DOMINIO_INSIDER[proprio], v.get("link"))
-    peso = {"ufficiale": 0, "insider": 1, "testata": 2}
+    peso = {"ufficiale": 0, "insider": 1, "testata": 2, "forum": 3}
     return sorted(trovate.values(), key=lambda o: peso[o["tipo"]])
 
 
@@ -412,43 +430,58 @@ class Stato:
 # ---------------------------------------------------------------------------
 # Etichette di credibilità
 # ---------------------------------------------------------------------------
+# Scala delle fonti (dicembre 2026), dal gradino più alto al più basso:
+#  1. PRIMARIE  — blog, siti e comunicati ufficiali: valgono da sole, niente conferme → UFFICIALE
+#  2. SECONDARIE — i siti di videogiochi italiani ed esteri: confermata con almeno SOGLIA_SITI fonti
+#                  indipendenti (dieci siti che riprendono la stessa fonte contano UNA)  → CONFERMATA
+#  3. FORUM     — Reddit, ResetEra, NeoGAF: confermata solo se i siti la confermano (forum + 2 siti
+#                 indipendenti = 3 fonti); altrimenti, se è un'indiscrezione, esce etichettata → LEAK
+# Notizie di un solo sito senza conferme e discussioni senza contenuto di notizia restano fuori.
+SOGLIA_SITI = 2
 UFFICIALE = "✅ UFFICIALE"
-AFFIDABILE = "🟢 LEAK AFFIDABILE"
 CONFERMATA = "🟢 CONFERMATA DA PIÙ FONTI"
-RUMOR = "🟡 RUMOR"
+LEAK = "🟠 LEAK"
 FONTE_UNICA = "📰 FONTE UNICA"
 SOLO_COMMUNITY = "💬 COMMUNITY"
-ORDINE = [UFFICIALE, AFFIDABILE, CONFERMATA, RUMOR, FONTE_UNICA, SOLO_COMMUNITY]
+AFFIDABILE = "🟢 LEAK AFFIDABILE"  # etichette dei report vecchi, non più assegnate
+RUMOR = "🟡 RUMOR"
+ORDINE = [UFFICIALE, CONFERMATA, LEAK, AFFIDABILE, RUMOR, FONTE_UNICA, SOLO_COMMUNITY]
+
+
+def livello(v):
+    """Gradino della scala: 1 ufficiale, 2 sito, 3 forum."""
+    if v.get("area") == "Ufficiali":
+        return 1
+    return 3 if v.get("area") == "Community" else 2
 
 
 def chiave_origine(v):
-    """Da dove viene la voce: l'insider citato, altrimenti il primo sito citato, altrimenti la voce stessa."""
-    for o in v.get("origini", []):
-        if o["tipo"] == "insider":
-            return o["chiave"]
-    for o in v.get("origini", []):
-        if o["tipo"] == "testata":
-            return o["chiave"]
+    """Da dove viene la voce: l'insider citato, altrimenti il post di forum da cui è partita,
+    altrimenti il primo sito citato, altrimenti la voce stessa (per un post di forum: il post)."""
+    for tipo in ("insider", "forum", "testata"):
+        for o in v.get("origini", []):
+            if o["tipo"] == tipo:
+                return o["chiave"]
+    if v.get("area") == "Community":
+        return chiave_forum(v["link"])
     return v.get("autore") or dominio(v["link"])
 
 
 def valuta_gruppo(gruppo, stato):
-    """Etichetta di un gruppo di voci sulla stessa notizia.
+    """Etichetta di un gruppo di voci sulla stessa notizia, seguendo la scala delle fonti.
 
-    Ritorna (etichetta, info) oppure (None, info) se il gruppo va scartato
-    (rumor visto solo su Reddit/ResetEra senza una fonte d'origine riconoscibile).
+    Ritorna (etichetta, info). Le etichette fuori dal report sono FONTE_UNICA e SOLO_COMMUNITY.
     """
     origini = {}
     for v in gruppo:
         for o in v.get("origini", []):
             origini.setdefault((o["tipo"], o["chiave"]), o)
     leak = any(v.get("leak") for v in gruppo)
-    ufficiale = any(v["area"] == "Ufficiali" for v in gruppo) or any(t == "ufficiale" for t, _ in origini)
+    ufficiale = any(livello(v) == 1 for v in gruppo) or any(t == "ufficiale" for t, _ in origini)
 
     # Fonti indipendenti: ogni voce conta per la SUA origine, risalendo la catena
     # (Multiplayer cita PC Gamer che cita il sito della band → una fonte sola).
-    # Dieci siti che riprendono lo stesso tweet sono UNA fonte.
-    origine_di = {dominio(v["link"]): chiave_origine(v) for v in gruppo}
+    origine_di = {dominio(v["link"]): chiave_origine(v) for v in gruppo if livello(v) != 3}
 
     def risali(k):
         for _ in range(5):
@@ -458,25 +491,23 @@ def valuta_gruppo(gruppo, stato):
             k = nxt
         return k
 
-    indip = {risali(chiave_origine(v)) for v in gruppo
-             if v["area"] != "Community" or v.get("origini")}
-    autori = {v["autore"] for v in gruppo if v.get("autore")}  # post Bluesky di un insider
-    candidati = {k for t, k in origini if t == "insider"} | autori
+    tutte = {risali(chiave_origine(v)) for v in gruppo}
+    # conferme dai siti: origini che non sono un post di forum (un sito che riprende Reddit non conferma)
+    siti = {k for k in tutte if not k.startswith("forum:")}
+    forum = sorted(k for k in tutte if k.startswith("forum:"))
+    candidati = {k for t, k in origini if t == "insider"} | {v["autore"] for v in gruppo if v.get("autore")}
     migliore = max(candidati, key=stato.affidabilita, default=None)
 
-    info = {"origini": list(origini.values()), "indipendenti": sorted(indip), "leak": leak,
-            "fonte_principale": migliore or next(iter(sorted(indip)), None)}
-    if ufficiale:
+    info = {"origini": list(origini.values()), "indipendenti": sorted(siti) + forum[:1], "leak": leak,
+            "siti": len(siti), "forum": bool(forum),
+            "fonte_principale": migliore or next(iter(sorted(siti)), None) or (forum[0] if forum else None)}
+    if ufficiale:                       # gradino 1: basta da sola
         return UFFICIALE, info
-    if leak:
-        if (migliore and stato.affidabilita(migliore) >= SOGLIA_AFFIDABILE) or len(indip) >= 2:
-            return AFFIDABILE, info
-        if indip:
-            return RUMOR, info
-        return None, info
-    if len(indip) >= 2:
+    if len(siti) >= SOGLIA_SITI:        # gradini 2 e 3: confermata dai siti
         return CONFERMATA, info
-    if indip:
+    if leak:                            # indiscrezione non confermata (forum o sito)
+        return LEAK, info
+    if siti:
         return FONTE_UNICA, info
     return SOLO_COMMUNITY, info
 
@@ -562,6 +593,9 @@ def nome_fonte(x):
     """Nome leggibile di un link, di un dominio o di un insider."""
     if not x:
         return ""
+    if x.startswith("forum:"):  # chiave di un post di forum (forum:reddit/abc123)
+        return {"reddit": "Reddit", "resetera.com": "ResetEra", "neogaf.com": "NeoGAF"}.get(
+            x[6:].split("/")[0], "Forum")
     if x.startswith("http"):
         if "reddit.com" in x:
             m = re.search(r"/r/([^/+]+)", x)
