@@ -54,10 +54,9 @@ Sei un redattore di notizie sui videogiochi (PlayStation, Xbox, Nintendo, PC, ha
 FEEDS = {
     # Gradino 3 della scala: forum e Reddit. Servono a intercettare i leak (etichettati come tali finché
     # i siti non li confermano). Letti in sequenza: Reddit dà 429 a raffica dai server di GitHub.
-    # Un subreddit per richiesta: il multireddit unico (r/Games+…+videogiochi) dava 404 da novembre.
+    # Reddit non si legge più via RSS dai server di GitHub (404 e 403 "login richiesto", prova del 13/12):
+    # si legge con l'API ufficiale (leggi_reddit) se nei Secrets ci sono REDDIT_CLIENT_ID e REDDIT_CLIENT_SECRET.
     "Community": [
-        "https://www.reddit.com/r/GamingLeaksAndRumours/new/.rss?limit=25",
-        "https://www.reddit.com/r/Games/top/.rss?t=day&limit=25",
         "https://www.resetera.com/forums/video-games.7/index.rss",
         "https://www.neogaf.com/forums/gaming-discussion.2/index.rss",
     ],
@@ -154,14 +153,16 @@ MAX_CIT = 3          # paragrafi con dichiarazioni per articolo
 MAX_BSKY = 8         # post massimi per insider su Bluesky
 BSKY_API = "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed"  # pubblica, senza login
 PAUSA_REDDIT = 8     # secondi tra due richieste a Reddit
-NO_CITAZIONI = ("reddit.com", "resetera.com", "gamespot.com")  # pagine che bloccano il bot
+NO_CITAZIONI = ("reddit.com", "resetera.com", "neogaf.com", "gamespot.com")  # pagine che bloccano il bot
 # titoli che non sono notizie: soluzioni di puzzle, offerte, guide
 _NON_NOTIZIA = re.compile(
     r"\b(wordle|nyt connections|connections hint|strands hint|quordle|best .{0,40} deals|deal alert|"
     r"codes|codici|walkthrough|how to|guide|tier list|guida (completa|a|per|ai|alle)|come sbloccare|"
     r"come ottenere|dove trovare|in offerta|in sconto|offerta amazon|offerte|talking point|"
     r"what are you playing|this weekend|weekend reading|poll|sondaggio|opinion|editoriale|podcast|"
-    r"quiz|ranked|ranking|classifica dei migliori|best games of|i migliori giochi)\b", re.I)
+    r"quiz|ranked|ranking|classifica dei migliori|best games of|i migliori giochi|"
+    r"discussion thread|megathread|community thread|\|?\s*OT\d*\s*\|?|what (?:game )?are you (?:currently )?playing)\b",
+    re.I)
 UA = {"User-Agent": "Mozilla/5.0 (compatible; GamingNewsBot/1.0; +https://github.com/rodiosk94-cmd)"}
 MODELLI = [  # in ordine di preferenza; le versioni Lite hanno una capacità separata e sono meno sature
     "gemini-3.8-flash",
@@ -226,11 +227,6 @@ def _parse_xml(raw):
 
 def _scarica(url):
     r = requests.get(url, headers=UA, timeout=20)
-    if "www.reddit.com" in url and r.status_code in (403, 404):  # i server di GitHub: ripiego su old.reddit
-        print(f"[{r.status_code}] {url}: riprovo da old.reddit.com")
-        url = url.replace("www.reddit.com", "old.reddit.com")
-        time.sleep(PAUSA_REDDIT)
-        r = requests.get(url, headers=UA, timeout=20)
     if r.status_code == 429:  # Reddit: attendo quanto chiesto (max 60s) e riprovo una volta
         attesa = min(int(r.headers.get("Retry-After", "30") or 30), 60)
         print(f"[429] {url}: riprovo tra {attesa}s")
@@ -308,6 +304,52 @@ def leggi_bluesky(nome, handle, massimo):
             "testo": _pulisci(testo, 500),
             "link_esterni": esterni,
             "autore": nome,
+        })
+        if len(voci) >= massimo:
+            break
+    return voci
+
+
+REDDIT_ID = os.environ.get("REDDIT_CLIENT_ID", "").strip()
+REDDIT_SECRET = os.environ.get("REDDIT_CLIENT_SECRET", "").strip()
+REDDIT_SUB = [("GamingLeaksAndRumours", "new"), ("Games", "top")]  # (subreddit, ordinamento)
+UA_REDDIT = {"User-Agent": "python:francescorodio-botgaming:1.0 (by /u/rodiosk94)"}
+_URL_TESTO = re.compile(r"https?://[^\s)\]>\"']+")
+
+
+def _token_reddit():
+    r = requests.post("https://www.reddit.com/api/v1/access_token", data={"grant_type": "client_credentials"},
+                      auth=(REDDIT_ID, REDDIT_SECRET), headers=UA_REDDIT, timeout=20)
+    r.raise_for_status()
+    return r.json()["access_token"]
+
+
+def leggi_reddit(token, sub, ordine, massimo):
+    """Post di un subreddit con l'API ufficiale (OAuth "app only", senza account utente)."""
+    r = requests.get(f"https://oauth.reddit.com/r/{sub}/{ordine}",
+                     params={"limit": 50, "t": "day", "raw_json": 1},
+                     headers={**UA_REDDIT, "Authorization": f"bearer {token}"}, timeout=20)
+    r.raise_for_status()
+    adesso = datetime.now(timezone.utc)
+    limite = adesso - timedelta(hours=ORE)
+    voci = []
+    for c in r.json().get("data", {}).get("children", []):
+        d = c.get("data", {})
+        data = datetime.fromtimestamp(d.get("created_utc", 0), timezone.utc)
+        t = _pulisci(d.get("title", ""), 200)
+        if data < limite or not t or _NON_NOTIZIA.search(t) or d.get("stickied"):
+            continue
+        esterni = [u.rstrip(".,;") for u in _URL_TESTO.findall(d.get("selftext") or "")]
+        u = d.get("url_overridden_by_dest") or ""
+        if u.startswith("http") and "reddit.com" not in u and "redd.it" not in u:
+            esterni.insert(0, u)  # post-link: l'articolo o il post social da cui parte
+        voci.append({
+            "titolo": t,
+            "link": "https://www.reddit.com" + d.get("permalink", ""),
+            "data": data.strftime("%d/%m %H:%M UTC"),
+            "iso": data.isoformat(timespec="minutes"),
+            "testo": _pulisci((d.get("link_flair_text") or "") + " " + (d.get("selftext") or "")),
+            "link_esterni": list(dict.fromkeys(esterni))[:5],
         })
         if len(voci) >= massimo:
             break
@@ -406,14 +448,26 @@ with ThreadPoolExecutor(max_workers=10) as pool:
     for (nome, handle), voci in zip(insider_bsky, pool.map(lambda nh: leggi_bluesky_sicuro(*nh), insider_bsky)):
         lavori.append(("Insider", f"bsky:{handle}"))
         esiti.append(voci)
-reddit_letti = 0
 for url in FEEDS["Community"]:
-    if "reddit.com" in url:
-        if reddit_letti:
-            time.sleep(PAUSA_REDDIT)
-        reddit_letti += 1
     lavori.append(("Community", url))
     esiti.append(leggi_sicuro(url, MAX_COMMUNITY))
+if REDDIT_ID and REDDIT_SECRET:
+    try:
+        _tok = _token_reddit()
+    except Exception as e:
+        print(f"[KO] Reddit: accesso all'API non riuscito ({e})")
+        _tok = None
+    for sub, ordine in REDDIT_SUB if _tok else []:
+        try:
+            voci = leggi_reddit(_tok, sub, ordine, MAX_COMMUNITY)
+            print(f"[OK] Reddit r/{sub}: {len(voci)} post")
+        except Exception as e:
+            print(f"[KO] Reddit r/{sub}: {e}")
+            voci = None
+        lavori.append(("Community", f"https://www.reddit.com/r/{sub}/"))
+        esiti.append(voci)
+else:
+    print("Reddit saltato: mancano REDDIT_CLIENT_ID e REDDIT_CLIENT_SECRET nei Secrets del repo")
 
 raccolte = []  # voci con area, feed, leak e fonti d'origine
 visti = set()   # stesso articolo in più feed (link o titolo identici): lo tengo una volta sola

@@ -86,6 +86,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }} # facoltativi: senza, Reddit è saltato
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
           RADAR_URL: ${{ steps.radar.outputs.url }}
           INVIA_TELEGRAM: ${{ github.event_name == 'workflow_dispatch' && !inputs.telegram && '0' || '1' }}
           DA_CRON: ${{ github.event_name == 'schedule' && '1' || '0' }}
