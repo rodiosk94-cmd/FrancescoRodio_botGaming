@@ -29,7 +29,7 @@ def _nome(chiave):
 
 def _origini_vere(voci, info):
     """Origini che non sono a loro volta voci del gruppo (Multiplayer cita PC Gamer, che è nel gruppo)."""
-    domini = {dominio(v["link"]) for v in voci}
+    domini = {v.get("sito") or dominio(v["link"]) for v in voci}
     return [o for o in info["origini"] if not (o["tipo"] == "testata" and o["chiave"] in domini)]
 
 
@@ -46,7 +46,7 @@ def catena(voci, info):
 
     for v in voci:
         if v["area"] == "Ufficiali":
-            aggiungi(nome_fonte(v["link"]), "Comunicato ufficiale", v["link"], "origine")
+            aggiungi(nome_fonte(v.get("sito") or v["link"]), "Comunicato ufficiale", v["link"], "origine")
     ruoli = {"ufficiale": "Origine · comunicato ufficiale", "insider": "Origine · insider",
              "testata": "Origine · prima fonte", "forum": "Origine · post su forum"}
     origini = _origini_vere(voci, info)
@@ -61,10 +61,10 @@ def catena(voci, info):
     for v in voci:
         if v["area"] in ("Ufficiali", "Community") or v.get("autore"):
             continue
-        aggiungi(nome_fonte(v["link"]), "Riprende la notizia" if origini else "Riporta la notizia", v["link"], "ripresa")
+        aggiungi(nome_fonte(v.get("sito") or v["link"]), "Riprende la notizia" if origini else "Riporta la notizia", v["link"], "ripresa")
     for v in voci:
         if v["area"] == "Community":
-            aggiungi(nome_fonte(v["link"]), "Discussione della community", v["link"], "community")
+            aggiungi(nome_fonte(v.get("sito") or v["link"]), "Discussione della community", v["link"], "community")
     return passi[:12]
 
 
@@ -73,7 +73,7 @@ def motivo(etichetta, info, voci, stato):
     n = len(info["indipendenti"])
     fp = info.get("fonte_principale")
     if etichetta == fonti.UFFICIALE:
-        uff = next((nome_fonte(v["link"]) for v in voci if v["area"] == "Ufficiali"), None) or next(
+        uff = next((nome_fonte(v.get("sito") or v["link"]) for v in voci if v["area"] == "Ufficiali"), None) or next(
             (_nome(o["chiave"]) for o in info["origini"] if o["tipo"] == "ufficiale"), None)
         return f"C'è un comunicato ufficiale ({uff})." if uff else "C'è un comunicato ufficiale."
     if etichetta == fonti.AFFIDABILE:
@@ -121,7 +121,7 @@ def _combina(gruppi, meta, stato):
         "categoria": meta.get("categoria") or fonti.categoria(titolo + " " + prima["titolo"], prima["area"]),
         "data": date[0] if date else None,
         "fonte": _nome(info["fonte_principale"]) if info.get("fonte_principale") else nome_fonte(prima["link"]),
-        "riprese": list(dict.fromkeys(nome_fonte(v["link"]) for v in voci
+        "riprese": list(dict.fromkeys(nome_fonte(v.get("sito") or v["link"]) for v in voci
                                       if v["area"] not in ("Community", "Insider", "Ufficiali")))[:4],
         "indipendenti": len(info["indipendenti"]),
         "catena": catena(voci, info),

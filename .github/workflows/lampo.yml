@@ -1,0 +1,63 @@
+name: Radar lampo - giochi seguiti
+
+# Ogni 2 ore controlla SOLO i giochi di seguiti.json e manda un messaggio breve su Telegram se c'è
+# una novità verificata (ufficiale, confermata da più siti o leak etichettato). Se non c'è niente, tace.
+# Di notte (23-7 ora italiana) non scrive: il primo controllo del mattino recupera le ultime 26 ore.
+# Non usa Gemini: nessun consumo della quota gratuita.
+on:
+  schedule:
+    - cron: '23 */2 * * *'
+  push: # parte da solo quando cambi la lista dei giochi
+    branches: [main]
+    paths: ['seguiti.json', 'seguiti.py', '.github/workflows/lampo.yml']
+  workflow_dispatch:
+    inputs:
+      prova:
+        description: 'Prova: stampa nel log cosa manderebbe, senza Telegram e senza toccare la memoria'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # per salvare stato_seguiti.json (notizie già mandate)
+
+concurrency:
+  group: radar-lampo
+  cancel-in-progress: false
+
+jobs:
+  lampo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Controlla i giochi seguiti
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PROVA: ${{ github.event_name == 'workflow_dispatch' && inputs.prova && '1' || '0' }}
+          FORZA: ${{ github.event_name != 'schedule' && '1' || '0' }}
+        run: python -u seguiti.py
+
+      - name: Salva la memoria
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stato_seguiti.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Memoria invariata"
+            exit 0
+          fi
+          git commit -m "Aggiorna memoria Radar lampo [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 10
+          done
+          exit 1

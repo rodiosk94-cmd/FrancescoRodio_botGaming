@@ -294,8 +294,9 @@ def simili(a, b, minimo=2, soglia=0.5):
     return (comuni >= minimo and j >= soglia) or (comuni >= max(3, minimo) and j >= soglia - 0.1)
 
 
-def raggruppa(voci):
-    """Union-find sui titoli simili. Ritorna liste di voci."""
+def raggruppa(voci, parole_di=None):
+    """Union-find sui titoli simili. Ritorna liste di voci. parole_di: come ricavare le parole da un titolo
+    (Main toglie il nome dei giochi seguiti, che compare in tutti i titoli su quel gioco)."""
     padre = list(range(len(voci)))
 
     def radice(i):
@@ -304,7 +305,7 @@ def raggruppa(voci):
             i = padre[i]
         return i
 
-    p = [parole(v["titolo"]) for v in voci]
+    p = [(parole_di or parole)(v["titolo"]) for v in voci]
     for i in range(len(voci)):
         for j in range(i + 1, len(voci)):
             if simili(p[i], p[j]):
@@ -464,7 +465,8 @@ def chiave_origine(v):
                 return o["chiave"]
     if v.get("area") == "Community":
         return chiave_forum(v["link"])
-    return v.get("autore") or dominio(v["link"])
+    # "sito": il sito vero di un risultato di Google News (il link punta a news.google.com)
+    return v.get("autore") or v.get("sito") or dominio(v["link"])
 
 
 def valuta_gruppo(gruppo, stato):
@@ -481,7 +483,7 @@ def valuta_gruppo(gruppo, stato):
 
     # Fonti indipendenti: ogni voce conta per la SUA origine, risalendo la catena
     # (Multiplayer cita PC Gamer che cita il sito della band → una fonte sola).
-    origine_di = {dominio(v["link"]): chiave_origine(v) for v in gruppo if livello(v) != 3}
+    origine_di = {(v.get("sito") or dominio(v["link"])): chiave_origine(v) for v in gruppo if livello(v) != 3}
 
     def risali(k):
         for _ in range(5):

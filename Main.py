@@ -18,6 +18,7 @@ from google.genai import errors, types
 
 import fonti
 import radar
+import seguiti
 from fonti import INSIDER, Stato, dominio, norm_link
 
 # Modalità test: SOLO_FEED=1 raccoglie le fonti e stampa le statistiche, senza Gemini né Telegram
@@ -153,7 +154,7 @@ MAX_CIT = 3          # paragrafi con dichiarazioni per articolo
 MAX_BSKY = 8         # post massimi per insider su Bluesky
 BSKY_API = "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed"  # pubblica, senza login
 PAUSA_REDDIT = 8     # secondi tra due richieste a Reddit
-NO_CITAZIONI = ("reddit.com", "resetera.com", "neogaf.com", "gamespot.com")  # pagine che bloccano il bot
+NO_CITAZIONI = ("reddit.com", "resetera.com", "neogaf.com", "gamespot.com", "news.google.com")  # pagine che bloccano il bot
 # titoli che non sono notizie: soluzioni di puzzle, offerte, guide
 _NON_NOTIZIA = re.compile(
     r"\b(wordle|nyt connections|connections hint|strands hint|quordle|best .{0,40} deals|deal alert|"
@@ -469,6 +470,16 @@ if REDDIT_ID and REDDIT_SECRET:
 else:
     print("Reddit saltato: mancano REDDIT_CLIENT_ID e REDDIT_CLIENT_SECRET nei Secrets del repo")
 
+# Giochi seguiti (seguiti.json): ricerche su Google News in italiano e in inglese, solo risultati che
+# nominano davvero il gioco. Il sito vero di ogni risultato conta come fonte indipendente.
+MAX_GNEWS = 8
+_gnews = seguiti.feed_gnews()
+with ThreadPoolExecutor(max_workers=6) as pool:
+    for (gioco, lingua, url), voci in zip(_gnews, pool.map(
+            lambda x: seguiti.leggi_gnews_sicuro(x[2], ORE, MAX_GNEWS, x[1], x[0]), _gnews)):
+        lavori.append(("Seguiti", url))
+        esiti.append(voci)
+
 raccolte = []  # voci con area, feed, leak e fonti d'origine
 visti = set()   # stesso articolo in più feed (link o titolo identici): lo tengo una volta sola
 gia_inviate = 0
@@ -483,7 +494,7 @@ for (area, url), voci in zip(lavori, esiti):
         if INVIA_TELEGRAM and STATO.gia_inviato(v["link"]):
             gia_inviate += 1
             continue
-        v["area"], v["feed"] = area, url
+        v["area"], v["feed"] = v.pop("area_fissa", None) or area, url
         v["leak"] = fonti.e_leak(v)
         v["origini"] = fonti.trova_origini(v)  # dal feed: link nella descrizione, insider nominati
         raccolte.append(v)
@@ -514,7 +525,7 @@ print(f"Dichiarazioni trovate in {sum(1 for v in da_aprire if v.get('citazioni')
 
 # 2c. Raggruppa le voci sulla stessa notizia ed etichetta ogni gruppo
 notizie, scartati = [], 0
-for gruppo in fonti.raggruppa(raccolte):
+for gruppo in fonti.raggruppa(raccolte, lambda t: seguiti.parole_senza_gioco(t, seguiti.gioco_di(t))):
     etichetta, info = fonti.valuta_gruppo(gruppo, STATO)
     if etichetta is None:
         scartati += 1
@@ -531,8 +542,11 @@ for n in notizie:
     if n["etichetta"] not in VERIFICATE:
         escluse[n["etichetta"]] = escluse.get(n["etichetta"], 0) + 1
 notizie = [n for n in notizie if n["etichetta"] in VERIFICATE]
+for n in notizie:  # notizie sui giochi seguiti: sezione dedicata in cima al report
+    n["gioco"] = seguiti.gioco_di(" ".join(v["titolo"] for v in n["voci"]))
 print(f"Escluse perché non verificate: {escluse}")
-notizie.sort(key=lambda n: (fonti.ORDINE.index(n["etichetta"]), -len(n["indipendenti"]), -len(n["voci"])))
+notizie.sort(key=lambda n: (n["gioco"] is None, fonti.ORDINE.index(n["etichetta"]),
+                            -len(n["indipendenti"]), -len(n["voci"])))
 _leak = [n for n in notizie if n["etichetta"] == fonti.LEAK]
 if len(_leak) > MAX_LEAK:
     print(f"Leak oltre il massimo di {MAX_LEAK}, tralasciati: {len(_leak) - MAX_LEAK}")
@@ -554,6 +568,8 @@ titoli = []  # (area, titolo, link) per il riepilogo di emergenza
 consentiti = set()  # link che il report può citare
 for i, n in enumerate(notizie, 1):
     righe = [f"=== NOTIZIA {i} — ETICHETTA: {n['etichetta']} ==="]
+    if n.get("gioco"):
+        righe.append(f"GIOCO SEGUITO: {n['gioco']}")
     for o in n["origini"]:
         tipo = {"ufficiale": "comunicato ufficiale", "insider": "insider", "testata": "testata",
                 "forum": "post su forum/Reddit"}[o["tipo"]]
@@ -613,6 +629,12 @@ prompt = (
     "'🟠 LEAK E INDISCREZIONI (non confermati)'. Tratta TUTTE le ✅ UFFICIALE; delle 🟢 e delle 🟠 tratta quelle "
     "rilevanti per i videogiochi, le 🟠 in 2-3 righe ciascuna, al condizionale e con l'origine "
     "dell'indiscrezione. Tralascia recensioni, guide, offerte e contenuti promozionali.\n"
+    + ("GIOCHI SEGUITI: le notizie con la riga 'GIOCO SEGUITO' sono la priorità. Trattale TUTTE, per prime, in una "
+       "sezione iniziale intitolata '🎯 GIOCHI SEGUITI', raggruppate per gioco (nome del gioco in grassetto), "
+       "ciascuna con la sua etichetta e con le stesse regole (le 🟠 al condizionale). Poi prosegui con il resto "
+       "del report nell'ordine indicato sopra, senza ripetere le notizie già messe nella sezione.\n"
+       if any(n.get("gioco") for n in notizie) else "")
+    +
     "FONTE ORIGINALE: quando c'è la riga 'Fonte originale', attribuisci la notizia a quella fonte "
     "(es. 'come annunciato sul PlayStation Blog') e mettila per prima tra le fonti.\n"
     "DICHIARAZIONI: le righe 'Citazioni dall'articolo' sono paragrafi originali. Riporta tra virgolette solo "

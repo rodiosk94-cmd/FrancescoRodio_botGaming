@@ -1,0 +1,71 @@
+{
+ "_istruzioni": "Giochi seguiti dal bot. Per aggiungerne uno copia un blocco e cambia i campi. nome = come compare nei messaggi; alias = modi in cui i siti scrivono il nome (espressioni regolari, maiuscole indifferenti); ricerca = una o più ricerche su Google News (le virgolette cercano la frase esatta). Per toglierne uno cancella il blocco o metti attivo: false.",
+ "giochi": [
+  {
+   "nome": "God of War Laufey",
+   "attivo": true,
+   "alias": [
+    "god of war:? laufey",
+    "\\blaufey\\b"
+   ],
+   "ricerca": [
+    "\"God of War Laufey\""
+   ]
+  },
+  {
+   "nome": "The Witcher 4",
+   "attivo": true,
+   "alias": [
+    "witcher (4|iv)\\b"
+   ],
+   "ricerca": [
+    "\"Witcher 4\"",
+    "\"Witcher IV\""
+   ]
+  },
+  {
+   "nome": "Resident Evil Veronica",
+   "attivo": true,
+   "alias": [
+    "resident evil:? (code:? )?veronica",
+    "\\bcode:? veronica\\b",
+    "\\bre:? veronica\\b"
+   ],
+   "ricerca": [
+    "\"Resident Evil Veronica\"",
+    "\"Code Veronica\""
+   ]
+  },
+  {
+   "nome": "Divinity",
+   "attivo": true,
+   "alias": [
+    "\\bdivinity\\b(?!:? (original sin|dragon commander|ii\\b))"
+   ],
+   "ricerca": [
+    "Divinity Larian"
+   ]
+  },
+  {
+   "nome": "Metro 2039",
+   "attivo": true,
+   "alias": [
+    "\\bmetro 2039\\b"
+   ],
+   "ricerca": [
+    "\"Metro 2039\""
+   ]
+  },
+  {
+   "nome": "Fable",
+   "attivo": true,
+   "alias": [
+    "\\bfable\\b(?! (anniversary|ii\\b|iii\\b|2\\b|3\\b|legends|fortune|heroes))"
+   ],
+   "ricerca": [
+    "Fable \"Playground Games\"",
+    "Fable Xbox"
+   ]
+  }
+ ]
+}
