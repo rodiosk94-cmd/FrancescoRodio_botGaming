@@ -1,0 +1,59 @@
+name: Radar interviste
+
+# Una volta al giorno verso le 13 (ora italiana) manda su Telegram le nuove interviste agli sviluppatori.
+# Se non c'è niente di nuovo, tace. Il cron di GitHub può partire in ritardo: la finestra di 5 giorni
+# e la memoria in stato_interviste.json evitano buchi e doppioni.
+on:
+  schedule:
+    - cron: '37 11 * * *' # 12:37 con l'ora solare, 13:37 con l'ora legale
+  workflow_dispatch:
+    inputs:
+      prova:
+        description: 'Prova: stampa nel log cosa manderebbe, senza Telegram e senza toccare la memoria'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write # per salvare stato_interviste.json
+
+concurrency:
+  group: radar-interviste
+  cancel-in-progress: false
+
+jobs:
+  interviste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Cerca le interviste
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PROVA: ${{ github.event_name == 'workflow_dispatch' && inputs.prova && '1' || '0' }}
+        run: python -u interviste.py
+
+      - name: Salva la memoria
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stato_interviste.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Memoria invariata"
+            exit 0
+          fi
+          git commit -m "Aggiorna memoria Radar interviste [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 10
+          done
+          exit 1
