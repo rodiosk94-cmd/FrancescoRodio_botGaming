@@ -6,8 +6,6 @@ name: Radar interviste
 on:
   schedule:
     - cron: '37 11 * * *' # 12:37 con l'ora solare, 13:37 con l'ora legale
-  push: # solo sul ramo di prova: stampa il messaggio nel log, senza Telegram
-    branches: [interviste]
   workflow_dispatch:
     inputs:
       prova:
@@ -41,7 +39,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          PROVA: ${{ (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.prova)) && '1' || '0' }}
+          PROVA: ${{ github.event_name == 'workflow_dispatch' && inputs.prova && '1' || '0' }}
         run: python -u interviste.py
 
       - name: Salva la memoria
