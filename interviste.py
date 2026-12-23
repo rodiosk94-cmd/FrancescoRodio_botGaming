@@ -23,13 +23,13 @@ from fonti import dominio, norm_link
 from seguiti import _blocchi, _data, _figlio, _invia, _locale, gioco_di
 
 FILE_STATO = Path(__file__).parent / "stato_interviste.json"
-ORE = 24 * 5            # finestra: larga, così un giro saltato si recupera (i doppioni li ferma la memoria)
+ORE = 24 * int(os.environ.get("GIORNI") or 5)            # finestra: larga, così un giro saltato si recupera (i doppioni li ferma la memoria)
 GIORNI_MEMORIA = 45
 MAX_MESSAGGIO = 10      # interviste al massimo per messaggio; le altre restano per il giorno dopo
 MODELLI = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash"]
 
 PAROLE = re.compile(
-    r"\binterview(?:s|ed|ing)?\b|\bintervist[ae]\b|インタビュー|\bQ\s?&\s?A\b|ask the developer"
+    r"\binterview(?:s|ed|ing)?\b|\bintervist[ae]\b|インタビュー|対談|\bQ\s?&\s?A\b|ask the developer"
     r"|\bin conversation with\b|\bwe (?:talk|talked|chat|chatted|speak|spoke|sat down)\b", re.I)
 
 # (nome, url, filtro): None = feed di sole interviste, "/x/" = parte dell'indirizzo, "parole" = PAROLE nel titolo
@@ -181,7 +181,9 @@ def arricchisci(voci):
             parti = r.json()["candidates"][0]["content"]["parts"]
             righe = {x["n"]: x for x in json.loads("".join(p.get("text", "") for p in parti if not p.get("thought")))}
         except Exception as e:
-            print(f"[{modello}] {type(e).__name__}: provo il modello successivo")
+            risposta = getattr(e, "response", None)
+            motivo = f" {risposta.status_code} {' '.join(risposta.text.split())[:250]}" if risposta is not None else ""
+            print(f"[{modello}] {type(e).__name__}{motivo.replace(chiave, '***')}: provo il modello successivo")
             continue
         for i, v in enumerate(voci):
             x = righe.get(i) or {}
@@ -193,10 +195,15 @@ def arricchisci(voci):
     return voci
 
 
+SPOILER = re.compile(r"\bspoilers?\b|ネタバレ|\bending explained\b", re.I)
+
+
 def riga(v):
     e = html.escape
     testa = f"🎯 <b>{e(v['seguito'])}</b>\n" if v["seguito"] else ""
     out = f"{testa}🎙 <b>{e(v.get('it') or v['titolo'])}</b>"
+    if SPOILER.search(v["titolo"]):
+        out += "\n⚠️ <i>Contiene spoiler</i>"
     if v.get("chi"):
         out += f"\n👤 {e(v['chi'])}"
     if v.get("gioco"):
