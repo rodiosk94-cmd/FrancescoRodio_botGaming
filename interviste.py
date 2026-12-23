@@ -170,7 +170,7 @@ def arricchisci(voci):
     prompt = (
         "Per ogni elemento dell'elenco JSON restituisci un oggetto con: n; "
         "titolo_it (titolo tradotto in italiano naturale, max 140 caratteri, nomi di giochi e persone invariati); "
-        "chi (persone intervistate e ruolo o studio); gioco (gioco o giochi principali); "
+        "chi (persone intervistate e ruolo o studio, ruoli in italiano); gioco (gioco o giochi principali); "
         "intervista (true se l'articolo è un'intervista o una conversazione con chi lavora ai videogiochi; false se "
         "annuncia un prodotto, un libro, una rivista o un evento, o se riguarda altro). "
         "Usa soltanto ciò che è scritto in titolo e testo: se chi o gioco non compaiono, lascia una stringa vuota, "
