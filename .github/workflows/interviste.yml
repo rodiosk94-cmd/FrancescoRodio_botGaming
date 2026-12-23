@@ -42,15 +42,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           PROVA: ${{ (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.prova)) && '1' || '0' }}
-        run: |
-          GIORNI=20 python -u interviste.py
-          python - <<'PY'
-          import interviste as I, requests
-          for n,u,_ in I.FEED[2:4]:
-              root=I._xml(requests.get(u,headers=I.seguiti.UA,timeout=20).content)
-              for it in [e for e in root.iter() if I._locale(e.tag)=="item"][:60]:
-                  print("DBG",n,I._testo(I._figlio(it,"pubDate"),40),I._testo(I._figlio(it,"title"),70),(I._figlio(it,"link").text or "")[-60:])
-          PY
+        run: python -u interviste.py
 
       - name: Salva la memoria
         run: |
