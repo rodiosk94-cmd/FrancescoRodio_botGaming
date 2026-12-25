@@ -66,6 +66,19 @@
     "Fable \"Playground Games\"",
     "Fable Xbox"
    ]
+  },
+  {
+   "nome": "ILL",
+   "attivo": true,
+   "alias": [
+    "(?-i:\\bILL\\b)",
+    "\\bill\\b.{0,60}(team clout|mundfish)",
+    "(team clout|mundfish).{0,60}\\bill\\b"
+   ],
+   "ricerca": [
+    "ILL \"Team Clout\"",
+    "ILL Mundfish horror"
+   ]
   }
  ]
 }
