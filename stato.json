@@ -25,6 +25,7 @@
   "https://aiononline.plaync.com/en-us/board/livenotice/view": "2026-12-22T19:05+00:00",
   "https://apnews.com/article/chatbot-ai-lawsuit-suicide-teen-artificial-intelligence-9d48adc572100822fdbc3c90d1456bd0": "2026-12-21T19:08+00:00",
   "https://automaton-media.com/en/news/anime-style-sci-fi-action-rpg-haruka-beyond-the-stars-delayed-to-2027-crowdfunding-campaign-announced-to-fund-final-stretch-of-development": "2026-12-24T11:07+00:00",
+  "https://automaton-media.com/en/news/cyberconnect2-is-not-making-a-chainsaw-man-action-game-ceo-hiroshi-matsuyama-debunks-the-viral-rumor": "2026-12-25T11:06+00:00",
   "https://automaton-media.com/en/news/japanese-man-who-married-hatsune-miku-awarded-medal-of-honor-by-the-emperor-for-making-a-major-donation-to-the-vocaloids-hometown": "2026-12-21T19:08+00:00",
   "https://automaton-media.com/en/news/original-alundra-devs-threaten-to-take-action-over-illegitimate-pc-port-store-page-publishers-say-they-will-cancel-the-release-if-sony-requests-it": "2026-12-23T11:07+00:00",
   "https://automaton-media.com/en/news/pragmata-gets-free-cup-noodles-costume-dlc-nissin-apologizes-to-fans-for-turning-dianas-head-into-mystery-meat": "2026-12-22T11:09+00:00",
@@ -182,6 +183,7 @@
   "https://www.resetera.com/threads/parasite-mutant-parasite-eve-inspired-game-release-date-soon.1722818": "2026-12-25T05:08+00:00",
   "https://www.resetera.com/threads/rumor-ps6-will-offer-compatibility-with-older-discs-via-an-external-optical-drive.1721774": "2026-12-24T11:07+00:00",
   "https://www.spaziogames.it/notizie/lady-gaga-non-cantera-in-the-witcher-4-arriva-la-conferma": "2026-12-21T11:07+00:00",
+  "https://www.spaziogames.it/notizie/marvel-cosmic-invasion-entra-nel-catalogo-playstation-plus": "2026-12-25T11:06+00:00",
   "https://www.thegamebusiness.com/p/how-did-ps5-boxed-games-sell-in-september": "2026-12-21T19:08+00:00",
   "https://www.theverge.com/entertainment/1060075/microsoft-skydance-halo-movie-warcraft-tv-series": "2026-12-21T19:08+00:00",
   "https://www.theverge.com/policy/1060985/roblox-ftc-child-safety-lawsuit": "2026-12-22T19:05+00:00",
@@ -198,7 +200,9 @@
   "https://x.com/harukaze5719/status/2134660058214785101": "2026-12-21T19:08+00:00",
   "https://x.com/jezcorden/status/2134952512222380388": "2026-12-21T19:08+00:00",
   "https://x.com/nintendeal/status/2134699088759439674": "2026-12-21T11:07+00:00",
+  "https://x.com/piroshi_cc2/status/2136301409897492865": "2026-12-25T11:06+00:00",
   "https://x.com/playstation/status/2135042889608741071": "2026-12-21T19:08+00:00",
+  "https://x.com/playstation/status/2136140721493016913": "2026-12-25T11:06+00:00",
   "https://x.com/superhys/status/2134032265399185650": "2026-12-21T19:08+00:00"
  },
  "leak": [
@@ -1920,7 +1924,16 @@
    "link": "https://en.gamegpu.com/news/zhelezo/budushchaya-playstation-6-obespechit-sovmestimost-so-starymi-diskami-s-pomoshchyu-vneshnego-opticheskogo-privoda",
    "stato": "aperto",
    "titolo": "[RUMOR] PS6 will offer compatibility with older discs via an external optical drive"
+  },
+  {
+   "data": "2026-12-25",
+   "etichetta": "🟠 LEAK",
+   "fonte": "@piroshi_cc2",
+   "id": "1c2cdf",
+   "link": "https://x.com/PIROSHI_CC2/status/2136301409897492865?ref_src=twsrc%5Etfw",
+   "stato": "aperto",
+   "titolo": "CyberConnect2 non è al lavoro su un gioco di Chainsaw Man"
   }
  ],
- "ultimo_report": "2026-12-25T05:08+00:00"
+ "ultimo_report": "2026-12-25T11:06+00:00"
 }
