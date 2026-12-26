@@ -1,55 +1,6 @@
 {
  "notizie": [
   {
-   "gioco": "The Witcher 4",
-   "etichetta": "🟢 CONFERMATA DA PIÙ FONTI",
-   "titoli": [
-    "The Witcher 4 ha una risposta ai finali di The Witcher 3, e suona cosmica",
-    "The Witcher 4 ha una risposta per i finali di The Witcher 3"
-   ],
-   "links": [
-    "https://news.google.com/rss/articles/cbmiogfbvv95cuxozzf3tlr4ehl6ngx5ovloa0g2ne9qczm2dk53njhkwk5jv0rrmedqmnhkyk41rzy4z3axrflcaddjndn2dhf4wfftlwlcd3ppvjnnejjxm2rsdvv4q1jiq2rwrkzebmh5y0fqcem1ltz0r21kt2fsmuruv0vnnji4lu5hmehqwgvlchvomlrlqi1edngyvvg5r3bvlvryek5fnwc",
-    "https://news.google.com/rss/articles/cbmilgfbvv95cuxou0luyvjux21zuhfkn0hhcxzlzddvvxflv0zmv19ydkpbmnj2m1o0lxfjc0jwtk5id1h2txhpzddxrxjwwhnhbmvhowxyve9gnzrsdtlouzitylnlvgtjwkvjelmwrm5xuxbolxhsofz2znl3wupnsnbjrvhoulzrbjj1wvzzul9uxzrcdgh0yvzjn2luzwc"
-   ],
-   "data": "2026-12-19T14:15+00:00"
-  },
-  {
-   "gioco": "God of War Laufey",
-   "etichetta": "🟢 CONFERMATA DA PIÙ FONTI",
-   "titoli": [
-    "PS5's Most Pre-Ordered 2027 Games Puts God of War Laufey on Top",
-    "God of War Laufey Is Estimated To Be The #1 Most Pre-Ordered PlayStation 5 Game Of 2027, Despite Vocal Online Criticism"
-   ],
-   "links": [
-    "https://news.google.com/rss/articles/cbmi3afbvv95cuxpqtjiy0hrtnhmcgtqtc1yqmlivxlowddxy1vqum9ssjdntmhhd2etqxg4oxr1wtduyxu1t04xcunpnklpt05tmgxwwlhgrfjpee9tegkwchvgttrht296ahzjslnfzkhislpdbf85b3zxzwjsctnezmhpbvjqu1dwb0thuu51ow9cqjnisufqbwjtcw5ubezdbmxxsffxznhmulu5sflxemlumgfuui13zktecmfzmm56ejvpohlzu2q5ukrlwgv6ugrrt0l0ujlqotr5swgwmfitadvf",
-    "https://news.google.com/rss/articles/cbmib0fvx3lxte1znflpednlsjlouerwtujnmdrttlc5dlrtdvlor1pxrv9nx3b1ohhwmdzxrupnatrcwlqwckduvzjdyvdsmjjqcldltuktq2e3znh4sujsuzfbuwhgx1pjvu5icwpjohyyahzly2hayw",
-    "https://news.google.com/rss/articles/cbmicefvx3lxte5nlv9msedycm1zwgdbt2k2mzg1czyzvezfb2njog40nxjsyjzuzfjqnfplaeewdgvquetucgn1bmstt182nhy1bm1oefjkyljhwmtdquw3ltrqvngxvze4v1vhn29pazrvek5xquhwb1y",
-    "https://news.google.com/rss/articles/cbmifefvx3lxte05s3rtwwg0wu5os0pysy1fqxdhujbpmdbfag9btvptmzrfnvpuz3hntnlysnjez2o2bhz5awvgy1flquzsotbobwfub2dzenlnouvntnv1bg1ywvbanfzhsgxbtvc4sxjhcwnvbzjcmmlkaupms2vqamr1ywy",
-    "https://news.google.com/rss/articles/cbmigwfbvv95cuxowdfnt2jksupfmunrmmlpy1jsc2tecw0xythrvezuturpchdxyxjsuupxoc0xddncskzrdwdkr2h6ctnruxjhvi1lvlnluufjmvbyms01ruw0v3hfawpishrfmkloctldmtlzwnlfelk4dvmztk5zznc3cdfpykzzrfrhudibiafbvv95cuxoztzibnhorvhwqw9qyjjtz2djsg93wjvtsc11ethlqxyyzxhjofzosfjcoxd6a2z5ztbyuhl6v2pctkvyzu1rwwfjyzbuzui1vthsstvsvkhtmep2vxlbvvkxvhm0ltdoytrubgczdvhhu2pntu1py29erzzqoxjrb3m4uvbuogrf",
-    "https://news.google.com/rss/articles/cbmimwfbvv95cuxpeerpsfnpcji0nhllejkzrjflemh2y0tbcvreq043sepoquvoenpty0rhctfpc0jhm2lfsknewxzvtgdqrtd5czdxeu9hclltbhg3v2hxswnuu0femelwvnrpzfjwwvngec1tejmxvjdmtuq0q1djbc1ub1yzem52thuzcc02emjkluvarhbfvhv1qzbncm5ouhjnbw",
-    "https://news.google.com/rss/articles/cbmipafbvv95cuxolvi0bvnpc2lfsw5jtjdkwupkvwdrtnjnwhjez24tow94oeozdxjuoxa3u0dseujxnjctuhvrrnytnffxcxzlrnlfejruv3nyrxhiogh0ewe3ner6lu5yys1xmllomhb4akswddvbmwfpn2ywr0dlvwn3rer3dzjwyxd4dhbzdnvgcufjc251dfnore0wzg9dyni1vzqyv01blutevq",
-    "https://news.google.com/rss/articles/cbmixgfbvv95cuxorldrdkjycs1qy1m0x0dfskhyymloagj6bulic2xmrvruyk95q0j0bkd6te51qlflnxrod1jvvmc3cu14vvpjztfhdmpkdxbdbzzvlxplz0rhuwhksi1ueufyq1y5rwd6s3jrofjomg5gafdqc0w0dm5lm2vnaug2evfjqkrjdg5hvxk0zkt1sdrqzfmytxhwu2ddr3rztevpd18xme1wsxjulwdvcldvm3q3cupav2nqmvzjcvjst0k1dhmxzve"
-   ],
-   "data": "2026-12-19T18:30+00:00"
-  },
-  {
-   "gioco": "God of War Laufey",
-   "etichetta": "🟢 CONFERMATA DA PIÙ FONTI",
-   "titoli": [
-    "God of War: Laufey Reportedly The Most Pre-ordered PS5 Title For 2027 Already With $20 Million Revenue",
-    "God of War Laufey Leads PS5 Pre-Orders for 2027 With an Estimated $20 Million in Revenue"
-   ],
-   "links": [
-    "https://news.google.com/rss/articles/cbmib0fvx3lxte1znflpednlsjlouerwtujnmdrttlc5dlrtdvlor1pxrv9nx3b1ohhwmdzxrupnatrcwlqwckduvzjdyvdsmjjqcldltuktq2e3znh4sujsuzfbuwhgx1pjvu5icwpjohyyahzly2hayw",
-    "https://news.google.com/rss/articles/cbmicefvx3lxte5nlv9msedycm1zwgdbt2k2mzg1czyzvezfb2njog40nxjsyjzuzfjqnfplaeewdgvquetucgn1bmstt182nhy1bm1oefjkyljhwmtdquw3ltrqvngxvze4v1vhn29pazrvek5xquhwb1y",
-    "https://news.google.com/rss/articles/cbmigwfbvv95cuxpbujavvp3s0xyvvh1d08tnghnujbtd2riwhf6alrynkpuv1zzouxzx1h6svbfsdjkaxfscepxzg5jukhueedbzff6ugtryvdscljastq3nxdbdnjhzkdwbfbvrjewdu5ht2hirxvsmk5fbk1zuxy0tddxmdrhs05iowwysq",
-    "https://news.google.com/rss/articles/cbmilafbvv95cuxqrlryeeldoxfhzeqxy2jfc3fhtknxru1lwjdvm0joyl8tuvfru2hec0ddcmpnehvczhvru294y2e2y01srtatnw8td1ncx21yotjvvs1qzwxkes13bunlanfomfe2yxhhse9ymwlaqkjpmhbfcdfly00tdmdzynnynfvizgttvzdwvjbnt0lqc2fox1z6",
-    "https://news.google.com/rss/articles/cbmiogfbvv95cuxpwufpdhizngr0oedqywtgc1qwn3nycgjmnlg3dk90ww5em3z4bgrfmlpudxlbdwfpug5noc1wcvcwyudgs0htcjhtzxvicepjamk1wnk5dwnhz0xzmwthng9bdnbzotnnd0vpuznewetnqly4effoqxvqcv9csdktu3hnnm1ox29pmdvhwvy5sjzowgpwei1rd21dudlxshbanhc",
-    "https://news.google.com/rss/articles/cbmiz0fvx3lxte1xnddmvta5bjbjbgzyswzpc1gyu05jdtdkoeutylduluxnbkzpoc12ekxtwtz1mej6lwjtvzlstwjguwjvdhbzrxjux3r0z0rfq2z2zmzxwkrrodfmqw5ysgzkekthtws"
-   ],
-   "data": "2026-12-19T18:30+00:00"
-  },
-  {
    "gioco": "God of War Laufey",
    "etichetta": "🟢 CONFERMATA DA PIÙ FONTI",
    "titoli": [
