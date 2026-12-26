@@ -41,6 +41,7 @@
   "https://gamingbolt.com/resident-evil-requiem-players-can-expect-discoveries-and-surprises-in-echoes-of-spencer": "2026-12-23T11:07+00:00",
   "https://help.playlostark.com/hc/en-us": "2026-12-23T05:07+00:00",
   "https://insider-gaming.com/aion-shutting-down-in-north-america-after-17-years": "2026-12-22T19:05+00:00",
+  "https://insider-gaming.com/all-escape-from-tarkov-season-2-modifiers-explained": "2026-12-26T11:07+00:00",
   "https://insider-gaming.com/capcom-had-best-2026": "2026-12-24T19:07+00:00",
   "https://insider-gaming.com/kotor-remake-not-coming-to-game-pass-at-launch": "2026-12-23T05:07+00:00",
   "https://insider-gaming.com/the-legend-of-zelda-movie-new-cast-members-revealed": "2026-12-22T19:05+00:00",
@@ -82,8 +83,10 @@
   "https://store.steampowered.com/news/app/5085740/view/716791574974955741": "2026-12-22T19:05+00:00",
   "https://store.steampowered.com/news/app/593110/view/760708993051002418": "2026-12-23T05:07+00:00",
   "https://wccftech.com/aspyr-canceled-kotor-remake-baldurs-gate-3-romance-any-character": "2026-12-22T19:05+00:00",
+  "https://wccftech.com/skyrim-path-tracing-mod-rtx-5080-dlss-performance": "2026-12-26T11:07+00:00",
   "https://www.businessinsider.com/nintendo-japan-salary-working-conditions-2019-3": "2026-12-26T05:07+00:00",
   "https://www.capcom.co.jp/ir/english/news/html/e260507.html": "2026-12-24T19:07+00:00",
+  "https://www.destructoid.com/all-escape-from-tarkov-season-2-untar-control-modifiers": "2026-12-26T11:07+00:00",
   "https://www.destructoid.com/gta-6-lucia-manni-travis-scott-video-iconic-song": "2026-12-24T05:08+00:00",
   "https://www.eurogamer.net/ai-malware-attacks-vimms-lair-brotato-steam-workshop-mods": "2026-12-24T19:07+00:00",
   "https://www.eurogamer.net/crimson-desert-switch-2-pearl-abyss-new-mmo": "2026-12-24T11:07+00:00",
@@ -131,6 +134,7 @@
   "https://www.resetera.com/threads/game-informer-tomb-raider-legacy-of-atlantis-greece-gameplay.1721219": "2026-12-23T05:07+00:00",
   "https://www.resetera.com/threads/parasite-mutant-parasite-eve-inspired-game-release-date-soon.1722818": "2026-12-25T05:08+00:00",
   "https://www.resetera.com/threads/rumor-ps6-will-offer-compatibility-with-older-discs-via-an-external-optical-drive.1721774": "2026-12-24T11:07+00:00",
+  "https://www.spaziogames.it/articoli/con-le-razer-barracuda-pro-giochi-con-meno-rumori-e-spendi-meno-di-100eur": "2026-12-26T11:07+00:00",
   "https://www.spaziogames.it/notizie/epic-games-store-regala-deathloop-ma-solo-per-24-ore": "2026-12-25T19:08+00:00",
   "https://www.spaziogames.it/notizie/marvel-cosmic-invasion-entra-nel-catalogo-playstation-plus": "2026-12-25T11:06+00:00",
   "https://www.theverge.com/24191650/nintendo-sega-from-software-japan-video-game-layoffs": "2026-12-26T05:07+00:00",
@@ -1869,7 +1873,25 @@
    "link": "https://x.com/PIROSHI_CC2/status/2136301409897492865?ref_src=twsrc%5Etfw",
    "stato": "aperto",
    "titolo": "CyberConnect2 non è al lavoro su un gioco di Chainsaw Man"
+  },
+  {
+   "data": "2026-12-26",
+   "etichetta": "🟠 LEAK",
+   "fonte": "spaziogames.it",
+   "id": "6ef7a9",
+   "link": "https://www.spaziogames.it/articoli/con-le-razer-barracuda-pro-giochi-con-meno-rumori-e-spendi-meno-di-100eur",
+   "stato": "aperto",
+   "titolo": "Con le Razer Barracuda Pro giochi con meno rumori e spendi meno di 100€"
+  },
+  {
+   "data": "2026-12-26",
+   "etichetta": "🟠 LEAK",
+   "fonte": "wccftech.com",
+   "id": "b20d25",
+   "link": "https://wccftech.com/skyrim-path-tracing-mod-rtx-5080-dlss-performance/",
+   "stato": "aperto",
+   "titolo": "New Skyrim RTX Path Tracing Mod Reportedly Runs at 45-65 FPS in Forests and 70-90 in Towns on an RTX 5080 With DLSS Quality"
   }
  ],
- "ultimo_report": "2026-12-26T05:07+00:00"
+ "ultimo_report": "2026-12-26T11:07+00:00"
 }
