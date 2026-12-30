@@ -1,17 +1,6 @@
 {
  "notizie": [
   {
-   "gioco": "Fable",
-   "etichetta": "🟠 LEAK",
-   "titoli": [
-    "Fable Reboot Playtime Reportedly Tops Out Around 40 Hours"
-   ],
-   "links": [
-    "https://news.google.com/rss/articles/cbmibkfvx3lxte8xtxhntw03cufccdmtwkxqu05tce1vwxvts0syvgrcus1hx1vjyvz2zw9lv3bhx05xsuzfme9muk12zxj1zezls3hrevrfclpwyvjumzgzsdjbewpmq2pvnwnvb3pgs3rkwetpmvzr"
-   ],
-   "data": "2026-12-23T19:04+00:00"
-  },
-  {
    "gioco": "Metro 2039",
    "etichetta": "🟢 CONFERMATA DA PIÙ FONTI",
    "titoli": [
@@ -163,10 +152,35 @@
     "Russia Blacklists Metro 2039 Developers, Labels Ukrainian Studio As An 'Undesirable Organization'"
    ],
    "links": [
-    "https://news.google.com/rss/articles/cbmirwfbvv95cuxpykdwwvphetv1atrgugjkzhn2m2r5u2rntujqmdzrefpbzenpthhpzhfeckjqq2djagozr0totlh5n0jgqmhwavz5z0dssmvtuhntowvtrvllzzzpew52qkhxd1lqrxzwwvrldy1nbm1ynujgrgk5wgn0ekrmnki0ngdfckxrnu5pz1dzx3fwslbvzgxduxhwc3ndmk54lvzrymvnakzxexjvb1r3qle0",
-    "https://news.google.com/rss/articles/cbmickfvx3lxte4xwjlfrgfsr3jtyutpri1ja2todmtnddbgmmxpa3neovvydwd2dmpfwml0rmhoenctqwfeatjtywpvrzztv05xqlztctg0wwdumwzut09xaxpcajj5r1vmrk9du3h3awtqbfpesfvbd05ouq"
+    "https://news.google.com/rss/articles/cbmickfvx3lxte4xwjlfrgfsr3jtyutpri1ja2todmtnddbgmmxpa3neovvydwd2dmpfwml0rmhoenctqwfeatjtywpvrzztv05xqlztctg0wwdumwzut09xaxpcajj5r1vmrk9du3h3awtqbfpesfvbd05ouq",
+    "https://news.google.com/rss/articles/cbmilgfbvv95cuxndjrwtlb3og5zogpkzw5uog5fdxdnblm4twhxwwflt09kdgt2qtdwc0dwzjv4ogkxz3fhb2fgvlbkyxa4z3rzag02mmh1zudvzldssdfzekpfsuhaaw1lbkzwzfl4rznvttjhemdfvggxqnflskc2c3zxretqddrcckfmvgt0v1c1sktpndh1nhrgz0t3q1e",
+    "https://news.google.com/rss/articles/cbmirwfbvv95cuxpykdwwvphetv1atrgugjkzhn2m2r5u2rntujqmdzrefpbzenpthhpzhfeckjqq2djagozr0totlh5n0jgqmhwavz5z0dssmvtuhntowvtrvllzzzpew52qkhxd1lqrxzwwvrldy1nbm1ynujgrgk5wgn0ekrmnki0ngdfckxrnu5pz1dzx3fwslbvzgxduxhwc3ndmk54lvzrymvnakzxexjvb1r3qle0"
    ],
    "data": "2026-12-30T11:57+00:00"
+  },
+  {
+   "gioco": "Metro 2039",
+   "etichetta": "🟠 LEAK",
+   "titoli": [
+    "Russia Reportedly Bans Metro 2039 Developer 4A Games as ‘Undesirable’"
+   ],
+   "links": [
+    "https://news.google.com/rss/articles/cbmijafbvv95cuxomnytegpay0pfmk8ttw9lell4yuj5zkvjbmhvugmwymnaww5znjcwtdzemu9xn3ljt3bisv9rwjvru1nnvdfst0ncefpuwudrn0humg0wx2ytnwh4d3bdeud4qmptbe16n1vpoddxa2hynnpsc1dayxhzzfhis2wtdujrylv0stzjenf0nq"
+   ],
+   "data": "2026-12-30T19:39+00:00"
+  },
+  {
+   "gioco": "Fable",
+   "etichetta": "🟢 CONFERMATA DA PIÙ FONTI",
+   "titoli": [
+    "2027 Video Games: Fable and Resident Evil Veronica",
+    "2027 video games: Resident Evil and Fable among ones to watch"
+   ],
+   "links": [
+    "https://news.google.com/rss/articles/cbmioafbvv95cuxqzlprvlp2d2jolujstjnzbet5cfz3b1robddknwfjrmtybu9utjbyytjymwleb1eymvmtznn6v1drdelnuzfwwdd2tzjrav9xsk5quxpwcdz4bjzkmhm3uvexzg5mmxy1yupls2hgwvp3mzhyytfvte9mau56emp4vnnqcjlxytv3mjrit0dpudhnenzjbzhhrxi4d2xrmzf6",
+    "https://news.google.com/rss/articles/cbmiw0fvx3lxte42bvbaqmzrn1zjcf8xrldlqupzsetyztzdx21mykdntkphtxruwk9wawe2sxrpzgf0ykjpyknfndrftju2u3vtuu5irhnqetk2blpebhnssniybuu"
+   ],
+   "data": "2026-12-30T19:39+00:00"
   }
  ]
 }
