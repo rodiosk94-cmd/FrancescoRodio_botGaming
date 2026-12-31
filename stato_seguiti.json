@@ -1,34 +1,6 @@
 {
  "notizie": [
   {
-   "gioco": "The Witcher 4",
-   "etichetta": "🟢 CONFERMATA DA PIÙ FONTI",
-   "titoli": [
-    "The Witcher 4 Director Hints At Inspiration From One Specific 10/10 Open-World Game",
-    "The Witcher 4 Devs Confirm They've Been Inspired By One Specific 10/10 Open-World Game"
-   ],
-   "links": [
-    "https://news.google.com/rss/articles/cbmickfvx3lxte5qs0prtml5nxfpyxlrutdvcxbieky2qnc3r3vkbhu2dxbnwdvsnf9ebgrtrghktkhktdyzqjlkc054bgzaqjv5bwfhrkyyutjuwl93el94swx3lu5ssjr4tfdpaudvaunqslbqnjzpmhdlzw",
-    "https://news.google.com/rss/articles/cbmiz0fvx3lxte9nnulbru4ybeuwd3hsquxldeczuuhtx1zob3hzci1wznpfmzhesgpvde9lc1djutztawvnsfnlltcxt1pnytj2njjsog1ycv9dmwxwnzy1zmzrczdqtwhmwk8zvlz4zlu"
-   ],
-   "data": "2026-12-24T17:19+00:00"
-  },
-  {
-   "gioco": "Resident Evil Veronica",
-   "etichetta": "🟢 CONFERMATA DA PIÙ FONTI",
-   "titoli": [
-    "Resident Evil Veronica - Will The Remake Fix Its Flaws?",
-    "Resident Evil Veronica - Will The Remake Fix Its Flaws?"
-   ],
-   "links": [
-    "https://news.google.com/rss/articles/cbmihafbvv95cuxquuz0lu96cjvqsehdujnsndrwru9ivju4bnnxlvhmt0dpauptx1mtcezguxzrmjjzwnewwxutz09zdty1sujzum1sbmpimnd6tgdhwdzyrghluxlvd2v3q2jmndrmel90thrabmjsaxlmdvfpwtfnce9nblljr1h0zw5kdvq",
-    "https://news.google.com/rss/articles/cbmihgfbvv95cuxqzkjudlc0t1brehl4uwjtyu9pa3lrswfjr25jafzbzvbnbtjxswlwx3l2tkfabkv1ufnkefrbsnh5wnfkv2s1tufpujgtwldiexk0a0v5belkt3r5tmjcwmvrejznstlnek9cufztx1dpbhr6ykiyc0jrvjrzcwhhsgtimdkzqq",
-    "https://news.google.com/rss/articles/cbmiowfbvv95cuxpngdwbddcdy1uv1fhttzxagxksuu4qzfctfnoskvhtzv6u21sqxrqd2rswf9kaenicth4m0tpcerts0rdcnbsde9pbur4quwwq1j4ngthwfpwoutnefbpekfqykvkmhhhnzdzsmlnnghkx19hqtn3btzxevjwny0ysnbqnxvhts1kegnsrzfucxdrdvj3tuthevzhd1duwgvfoflb",
-    "https://news.google.com/rss/articles/cbmiowfbvv95cuxqmzltelk0nk9leu4wmlntakdgvwwxa281czvivvnpt2tsmhjlnzm0su95aujzc3nwv1y3bufmmnpeuddrtmm0sgfnrki5txfasg03btn0mzj2exyyqzzwz3fvshnoddzftjnhqmlyd1ctnjdzc1fhru4ynenjzg45zvdkexcxz3uwnuw5yv96dmpebzbhsgdfutjvyucxrwpbyvhv"
-   ],
-   "data": "2026-12-24T17:19+00:00"
-  },
-  {
    "gioco": "Fable",
    "etichetta": "🟢 CONFERMATA DA PIÙ FONTI",
    "titoli": [
@@ -108,8 +80,10 @@
    ],
    "links": [
     "https://news.google.com/rss/articles/cbmickfvx3lxte4xwjlfrgfsr3jtyutpri1ja2todmtnddbgmmxpa3neovvydwd2dmpfwml0rmhoenctqwfeatjtywpvrzztv05xqlztctg0wwdumwzut09xaxpcajj5r1vmrk9du3h3awtqbfpesfvbd05ouq",
+    "https://news.google.com/rss/articles/cbmigwfbvv95cuxqltj1ujg0bwtmvmkxtjdiamftehltskdsuujlzuvydgfvufbnnldmtxbqdfktdk11lxh2vwxpueiwsmrsbdhemnzhs3pvvwxonmnztuu3cg5xy3z2rmtedtbrr2ftshrnde9vmerumg8tc1bvclitndlzugrbyxvqcmrluq",
     "https://news.google.com/rss/articles/cbmilgfbvv95cuxndjrwtlb3og5zogpkzw5uog5fdxdnblm4twhxwwflt09kdgt2qtdwc0dwzjv4ogkxz3fhb2fgvlbkyxa4z3rzag02mmh1zudvzldssdfzekpfsuhaaw1lbkzwzfl4rznvttjhemdfvggxqnflskc2c3zxretqddrcckfmvgt0v1c1sktpndh1nhrgz0t3q1e",
     "https://news.google.com/rss/articles/cbmirwfbvv95cuxpykdwwvphetv1atrgugjkzhn2m2r5u2rntujqmdzrefpbzenpthhpzhfeckjqq2djagozr0totlh5n0jgqmhwavz5z0dssmvtuhntowvtrvllzzzpew52qkhxd1lqrxzwwvrldy1nbm1ynujgrgk5wgn0ekrmnki0ngdfckxrnu5pz1dzx3fwslbvzgxduxhwc3ndmk54lvzrymvnakzxexjvb1r3qle0",
+    "https://news.google.com/rss/articles/cbmisgfbvv95cuxouljkywv1dw5qtdktzljldnpvr2eyng5ncxjlnly1dgl6t1jkaevize52czrlnhizmu1xzvbpajy1nlqxqm91devtswdowujzcknetgvtym5osy1sakrbnvjjuc1neerru01izwxqmm14czh6zdjsz0r4uwlqn25dbketqtkxwjbqsvhzcwvlrhvem3bpa3jzzu04eghiz0zgthztuzgwb2dmblzwt29gnfdr",
     "https://news.google.com/rss/articles/cbmixafbvv95cuxqshjtt3ddbetvb3jfa3zkawdlvex4zellueotenjtrkh4y1vragljtzk5n1nwzfrdc1zhzln1zg5ozulmsgr4ue5frfdtzmr5btnxb2r0lwtwtfgzztlwbgc2yk9fzdhfy2hsukj1tddxs245sdddttctotlgsk5jv1pim00wt1oyumjvovnyav9tm1l6x3doawjini1qotrnn3lqtuszuk0zdxbly0f2bhz0zld5ylnrtnfcatdruk5dltve"
    ],
    "data": "2026-12-30T11:57+00:00"
