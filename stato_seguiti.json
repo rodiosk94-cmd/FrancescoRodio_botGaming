@@ -4,19 +4,6 @@
    "gioco": "Fable",
    "etichetta": "🟢 CONFERMATA DA PIÙ FONTI",
    "titoli": [
-    "Fable è stato costruito per permettere agli utenti di \"rompere il gioco\", afferma Playground Games",
-    "Fable è stato costruito per permettere agli utenti di \"rompere il gioco\", afferma Playground Games"
-   ],
-   "links": [
-    "https://news.google.com/rss/articles/cbmiuwfbvv95cuxqr1feejzjywlgdlbuu0t3m2hjrje2wexlseizelhxzi1kbhz4cnhymddxbw5ycxfiulrbmglosxfzswuwamp2rmvfduc4unfkx29wnjznby1trllvyvb6r29halpna3uxvll4tursohfzotqwvvpsbnzpukxpqtnlu0h4bdrlchleum82rjlqq1ctauq0adrpbkvsalrndxnhd0j2bjllvkpilwu5qkvozjlkm003m0phwti4",
-    "https://news.google.com/rss/articles/cbmizafbvv95cuxqcwrzx3l6mwpznthwykvvm1hqcfjxrvvkovazytruas1vundiq3pumvlhy1jpm3izuhhvx3l6szhethowzzlmwfrmmu1wnliwd1borl91vfvsetm5b1hvmuturgjyavhgntzzvkq1bupbaezicnltnktcvhl5m1d3b3nkz2nitef3r3hzrxizvfvsbm02u08wsgjrbuw1cgnlv3lpmjlfalfjyvjyyw1mc3dkuy1vuzdyd2vouhfivm43dhqtrdnvbutzs1a"
-   ],
-   "data": "2026-12-25T06:16+00:00"
-  },
-  {
-   "gioco": "Fable",
-   "etichetta": "🟢 CONFERMATA DA PIÙ FONTI",
-   "titoli": [
     "Fable 4 Is Built for Players Who Love Breaking Games",
     "Fable Devs Built the RPG \"Warts and All\" for Players Who Break Games",
     "Fable devs know some players \"just want to break s***\" because it's \"inherently funny,\" so they built the RPG \"warts and all\""
@@ -121,9 +108,34 @@
    ],
    "links": [
     "https://news.google.com/rss/articles/cbmib0fvx3lxtfbiagq4ous5cvvlrdlknnpawmjrwfhulwx5nglrr295v1v4qlrqoxfnzxbfq2myzznrbmcxtmnua0jgy2riqljsd3zdzuxcannesnizn2zytvktqm9hd2c3smlon21fek1yrnpqunq1wq",
-    "https://news.google.com/rss/articles/cbmipwfbvv95cuxoc3vmntludddjtznbduntc1vwtkjjwxhrsdd1q0nftuhscvvjdunodzriumpuvdlfdko5vudyc3nqa0qxltvqn2xgtktcefr1slrrav9kve9qcmm4sgpgwencnmroqtzzb0zinjdavuc2vfjoyjkzwxvrsjrhemewudc4vkl6mhnmeditd0xkbvhilvftrewwtv9wqmh2nullzu9xexpmaw"
+    "https://news.google.com/rss/articles/cbmipwfbvv95cuxoc3vmntludddjtznbduntc1vwtkjjwxhrsdd1q0nftuhscvvjdunodzriumpuvdlfdko5vudyc3nqa0qxltvqn2xgtktcefr1slrrav9kve9qcmm4sgpgwencnmroqtzzb0zinjdavuc2vfjoyjkzwxvrsjrhemewudc4vkl6mhnmeditd0xkbvhilvftrewwtv9wqmh2nullzu9xexpmaw",
+    "https://news.google.com/rss/articles/cbmitwfbvv95cuxnvmxprurynze3qllpyu00zff1djv4tgh3dvjkmjvuaxv5b0pmcfvwvndnynpwr3jvsxawu0xqawl3og4xmnn3wmkyrfhqsvc3clu0dhzmr3i1ajljztlstuw0cw8xeumwmmy3v3c3du1elxdhckvebhhny0wtv3bsb1hfbm1pdxportrnqulzq3nycvhfd25yvxbuwvv5rm1nn3jaohhcv1y2zmk4og5nqnbvse9ozdg"
    ],
    "data": "2026-12-31T09:31+00:00"
+  },
+  {
+   "gioco": "God of War Laufey",
+   "etichetta": "🟢 CONFERMATA DA PIÙ FONTI",
+   "titoli": [
+    "Most Anticipated Games of 2027: Fable, God of War: Laufey, and More",
+    "Most Anticipated Games of 2027: Fable, God of War Laufey and More"
+   ],
+   "links": [
+    "https://news.google.com/rss/articles/cbmipwfbvv95cuxoc3vmntludddjtznbduntc1vwtkjjwxhrsdd1q0nftuhscvvjdunodzriumpuvdlfdko5vudyc3nqa0qxltvqn2xgtktcefr1slrrav9kve9qcmm4sgpgwencnmroqtzzb0zinjdavuc2vfjoyjkzwxvrsjrhemewudc4vkl6mhnmeditd0xkbvhilvftrewwtv9wqmh2nullzu9xexpmaw",
+    "https://news.google.com/rss/articles/cbmitwfbvv95cuxnvmxprurynze3qllpyu00zff1djv4tgh3dvjkmjvuaxv5b0pmcfvwvndnynpwr3jvsxawu0xqawl3og4xmnn3wmkyrfhqsvc3clu0dhzmr3i1ajljztlstuw0cw8xeumwmmy3v3c3du1elxdhckvebhhny0wtv3bsb1hfbm1pdxportrnqulzq3nycvhfd25yvxbuwvv5rm1nn3jaohhcv1y2zmk4og5nqnbvse9ozdg"
+   ],
+   "data": "2027-01-01T07:05+00:00"
+  },
+  {
+   "gioco": "Fable",
+   "etichetta": "🟠 LEAK",
+   "titoli": [
+    "Xbox reportedly canceled Fable voice acting because of generative AI training clause"
+   ],
+   "links": [
+    "https://news.google.com/rss/articles/cbmiyafbvv95cuxomzzlakxenvd0oepsnlrgcwzoci16m0t2b2z1zu16x1ftq2ruduxws2czmxbox1rctgw1tez1r01ws1f0b193yzbjehmzuwjnvw9qngdjdgluzw1ystjbbfvkdhhvehetyjiytwjpsetjn0fzmvpzu1lyrvznrl95q2twwhb6ddu3rks4uudlmgwwdkttngtqs05eohnvvgvsmvndofqyrkvmmwfocdltx1ffd3frrhnkqurgd3g0tthhq0domux0tq"
+   ],
+   "data": "2027-01-01T07:05+00:00"
   }
  ]
 }
