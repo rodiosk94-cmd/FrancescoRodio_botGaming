@@ -1,21 +1,6 @@
 {
  "notizie": [
   {
-   "gioco": "Fable",
-   "etichetta": "🟢 CONFERMATA DA PIÙ FONTI",
-   "titoli": [
-    "Fable 4 Is Built for Players Who Love Breaking Games",
-    "Fable Devs Built the RPG \"Warts and All\" for Players Who Break Games",
-    "Fable devs know some players \"just want to break s***\" because it's \"inherently funny,\" so they built the RPG \"warts and all\""
-   ],
-   "links": [
-    "https://news.google.com/rss/articles/cbmi5wfbvv95cuxqmjvqdw5llvbmzfnmvjvhumpsa1gwb0paexlcbwddcffudl9hbzblc2pptjvvoefnaezhtwzma1vwx2zrcdroum5gthnpnhjyde9hv2w4wlrpwvbynehevnnxt0vinhe1uwkxcnjmuthtry16r3vrwl9jmml3ofzxdwo3m1vqm04xy1b3edbpqm1vylpxuznzeu1uzhh0a3hsatvhy2ywuxhwnjhqtmxywuzrchvvznjmrtdlugxaqvbmsxztq2nbou5yt0jpnv9sohnydnnvr2jidtvkvw43ztn3depin0k",
-    "https://news.google.com/rss/articles/cbmijwfbvv95cuxqwwtzy0fvajhnoexfbzfjrhi4awrzoui4btrbt0t1qm01v2dplxd3odl5d2uxcwfiv3vcszfruezhufhhoglowu1coxbsc2lxu1bkegtovkj6etlrcepvnmo2y0dymu9tq1fjajkwzjzasxfrzv9tsnjzuvi0yu9tdnhcmjjjnfn0aeh1etfvvq",
-    "https://news.google.com/rss/articles/cbmimwfbvv95cuxqse5bbhrdngtjcedlck9xwwu2bhywt3lpaedlmge5ty1iymfvttdktvj2rjvlcuhtztrqafuxexzgatvtmdbpqlvfqljny1rcbtcxbxfbztjydg9kdzayb1lxbdrrutd5q0xky3zntwrfeu4zqv9ad1phwjzcy3zzogltneu2ekxxsgtznnbpzg0zzwtubhk3d09qvq"
-   ],
-   "data": "2026-12-25T13:57+00:00"
-  },
-  {
    "gioco": "ILL",
    "etichetta": "🟢 CONFERMATA DA PIÙ FONTI",
    "titoli": [
@@ -68,6 +53,7 @@
    "links": [
     "https://news.google.com/rss/articles/cbmickfvx3lxte4xwjlfrgfsr3jtyutpri1ja2todmtnddbgmmxpa3neovvydwd2dmpfwml0rmhoenctqwfeatjtywpvrzztv05xqlztctg0wwdumwzut09xaxpcajj5r1vmrk9du3h3awtqbfpesfvbd05ouq",
     "https://news.google.com/rss/articles/cbmigwfbvv95cuxqltj1ujg0bwtmvmkxtjdiamftehltskdsuujlzuvydgfvufbnnldmtxbqdfktdk11lxh2vwxpueiwsmrsbdhemnzhs3pvvwxonmnztuu3cg5xy3z2rmtedtbrr2ftshrnde9vmerumg8tc1bvclitndlzugrbyxvqcmrluq",
+    "https://news.google.com/rss/articles/cbmikafbvv95cuxov1nqx29hde5hztjrqwjysmdrnvlwwdvqdzjnm3q4n2o3c19jqzjuotnou2j6vxbcunlomffjrmpnevfvoel1yjhrdkvkbzuxzzbszknlvgyyoexlsfjmsthnufuwuthqzdlxltcwd1zjy0jatwe1uuvteus0owgtywp0lvrkrzmzul9nmthwbdi",
     "https://news.google.com/rss/articles/cbmilgfbvv95cuxndjrwtlb3og5zogpkzw5uog5fdxdnblm4twhxwwflt09kdgt2qtdwc0dwzjv4ogkxz3fhb2fgvlbkyxa4z3rzag02mmh1zudvzldssdfzekpfsuhaaw1lbkzwzfl4rznvttjhemdfvggxqnflskc2c3zxretqddrcckfmvgt0v1c1sktpndh1nhrgz0t3q1e",
     "https://news.google.com/rss/articles/cbmirwfbvv95cuxpykdwwvphetv1atrgugjkzhn2m2r5u2rntujqmdzrefpbzenpthhpzhfeckjqq2djagozr0totlh5n0jgqmhwavz5z0dssmvtuhntowvtrvllzzzpew52qkhxd1lqrxzwwvrldy1nbm1ynujgrgk5wgn0ekrmnki0ngdfckxrnu5pz1dzx3fwslbvzgxduxhwc3ndmk54lvzrymvnakzxexjvb1r3qle0",
     "https://news.google.com/rss/articles/cbmisgfbvv95cuxouljkywv1dw5qtdktzljldnpvr2eyng5ncxjlnly1dgl6t1jkaevize52czrlnhizmu1xzvbpajy1nlqxqm91devtswdowujzcknetgvtym5osy1sakrbnvjjuc1neerru01izwxqmm14czh6zdjsz0r4uwlqn25dbketqtkxwjbqsvhzcwvlrhvem3bpa3jzzu04eghiz0zgthztuzgwb2dmblzwt29gnfdr",
@@ -136,6 +122,19 @@
     "https://news.google.com/rss/articles/cbmiyafbvv95cuxomzzlakxenvd0oepsnlrgcwzoci16m0t2b2z1zu16x1ftq2ruduxws2czmxbox1rctgw1tez1r01ws1f0b193yzbjehmzuwjnvw9qngdjdgluzw1ystjbbfvkdhhvehetyjiytwjpsetjn0fzmvpzu1lyrvznrl95q2twwhb6ddu3rks4uudlmgwwdkttngtqs05eohnvvgvsmvndofqyrkvmmwfocdltx1ffd3frrhnkqurgd3g0tthhq0domux0tq"
    ],
    "data": "2027-01-01T07:05+00:00"
+  },
+  {
+   "gioco": "Fable",
+   "etichetta": "🟢 CONFERMATA DA PIÙ FONTI",
+   "titoli": [
+    "I videogiochi più attesi del 2027, da Tomb Raider a Fable",
+    "I videogiochi più attesi del 2027 da Tomb Raider a Fable"
+   ],
+   "links": [
+    "https://news.google.com/rss/articles/cbminafbvv95cuxpzkzome16teprs1e0c043auqtbzlgu1jns05ca3dkaknsu1hpvfhnuzltm3f0zhvfcw5pbfbabky4ohpcauhrnuz6ltetq2fytjbmm3n6r0zcq2ffwun5etb0vgfrd1qtqxlst0dcywpgwln6dwlqzmuzofzynlntevpcendkwkvpbwnlu182y0eydxhowmitx0izsws",
+    "https://news.google.com/rss/articles/cbmioafbvv95cuxpx0fhb0ldelhdbg1ia2q2whhabwxoowrzbwzfbwc3y2xvnhruq3jgrvvlb1o3b1lbrkruy3jmx0dbne9xxzhns2i2tlpbvdruz0hdnljprjc1mgy1qldnqlbovnlorvbzmwn5odexvlvgyu84sffsnhhfbwhsckn0qzdycglsn2dsuedtrm9unu84sjlvdnn1dmdldgxteu5n"
+   ],
+   "data": "2027-01-01T16:46+00:00"
   }
  ]
 }
