@@ -1,20 +1,6 @@
 {
  "notizie": [
   {
-   "gioco": "ILL",
-   "etichetta": "🟢 CONFERMATA DA PIÙ FONTI",
-   "titoli": [
-    "Il survival horror ILL vi augura buone feste a modo suo, con un trailer natalizio da incubo",
-    "ILL ci fa gli auguri a modo suo: il trailer di Natale è un incubo tra sangue e carne"
-   ],
-   "links": [
-    "https://news.google.com/rss/articles/cbmirwfbvv95cuxpnklyohpstnzgcfbtzzvrr2xisfrieeg2cvlark1evlbnb25xx3bbr2jby3jxqup1zkczevptqwiwzucwudbwynveqwnoq1bdbkvyoepltjh4wfk5ckfynkziwmjjblbnls1ptg4wnxnbalytumszt05ku01eakfiodatt1v2mlnaahl3ttg2nmq3mzlhdy1hwhvkzg8ysvbmmgiteerszxu3zwdnylnj",
-    "https://news.google.com/rss/articles/cbmiuwfbvv95cuxqdkc4oe55tlf0lw5jvtlibhrodgvhuutld0sxahrvrmlruhbma3i4dejwvnzcluvruhvhrktvqjvsntm3vm9rvlfkt2lcvezvmuzjre5qnl9zaxzwtzj0mdlux0doqkg1bkfenwnnbnrwbjr5b25ls2fcugi3tjhgegfaa0rqv2psn2roymxgzdlyawpwanpad21oq29uqxpnntb6cnbmqnjnbhlwmgn1owljvndjslldchjv",
-    "https://news.google.com/rss/articles/cbmixafbvv95cuxnuvbsr2tjbnnnmzvrujjtmkf0ruitwllfsgs1rvj1d0u3tzbxsc10wwpfrtdkqlhua0uydkp4wdjumldlv3m5mfittja0suvyx0nkc1awqldiwkk5ywvrbjdhekhbz29gbu4wqu5ydlzhmthht09ry3r5qle5ekvxaud5q0o2d2vwn2tpzgr4m2zvzfvln0xgblyzduvounvsa0x2d2jslvdasgjnlwdfqxnpsgpfuku0udzjzvrjqmo5vxnf"
-   ],
-   "data": "2026-12-26T06:03+00:00"
-  },
-  {
    "gioco": "Fable",
    "etichetta": "🟢 CONFERMATA DA PIÙ FONTI",
    "titoli": [
@@ -135,6 +121,19 @@
     "https://news.google.com/rss/articles/cbmioafbvv95cuxpx0fhb0ldelhdbg1ia2q2whhabwxoowrzbwzfbwc3y2xvnhruq3jgrvvlb1o3b1lbrkruy3jmx0dbne9xxzhns2i2tlpbvdruz0hdnljprjc1mgy1qldnqlbovnlorvbzmwn5odexvlvgyu84sffsnhhfbwhsckn0qzdycglsn2dsuedtrm9unu84sjlvdnn1dmdldgxteu5n"
    ],
    "data": "2027-01-01T16:46+00:00"
+  },
+  {
+   "gioco": "Fable",
+   "etichetta": "🟢 CONFERMATA DA PIÙ FONTI",
+   "titoli": [
+    "Xbox Games for 2027 Include Fable and Persona 4 Revival",
+    "Persona 4 Revival and Fable Lead Xbox Game Pass Day One Games for 2027"
+   ],
+   "links": [
+    "https://news.google.com/rss/articles/cbmihafbvv95cuxotgvoa2dfumvimmexmffltuxva0dos0fnyxpmc2nhuha2tmfawk0zmwlun1vmyi1dltlrqmhoavpgvlvqzjrxz29ishn0y3ludfpsnvblvfq3rw03mmzzxzhjbw42wnzby2hht3pmr19oufjiwvoyr2rsthpveeznemh6x0o",
+    "https://news.google.com/rss/articles/cbmihwfbvv95cuxnvvlyrxlfvlzud2hsrv9kddjznw9saujmlwf4sepqnzrkeey3ehnhoxlvxzftltn2uulhne9rzzrdmnvoluexzkhmtfvnt3j6smxdbedkbkrsvfn2x3lksvlfemlrtmjdb3jsuu9at3ngz3jcdza3ennmdvhuyvbpbjfqovnaweu"
+   ],
+   "data": "2027-01-02T06:36+00:00"
   }
  ]
 }
